@@ -1,0 +1,5 @@
+# Proposal preview. Pages carry <meta name="robots" content="noindex">.
+# Crawling is allowed so search engines can read the noindex tag.
+User-agent: *
+Allow: /
+Sitemap: https://silverfoxproductionatl-rgb.github.io/dentkato/sitemap.xml
