@@ -70,12 +70,8 @@
       hero = '<div class="sheet-hero' + fit + '"><img src="' + img + '" alt="' + (card.dataset.alt || '') + '" draggable="false">' +
         '<button class="close-x" type="button" aria-label="' + L.close + '">' + ICON_X + '</button></div>';
     } else {
-      var band = card.querySelector('.card-band');
-      var glyph = band ? (band.querySelector('.glyph') || {}).textContent || '' : '';
-      var num = band ? (band.querySelector('.num') || {}).textContent || '' : '';
-      var bg = band ? getComputedStyle(band).backgroundColor : '';
-      hero = '<div class="sheet-hero band" style="background:' + bg + ';aspect-ratio:auto;min-height:110px"><span class="num">' + num +
-        '</span><span class="glyph" aria-hidden="true">' + glyph + '</span>' +
+      var num = (card.querySelector('.num') || {}).textContent || '';
+      hero = '<div class="sheet-hero band" style="aspect-ratio:auto;min-height:64px"><span class="num">' + num + '</span>' +
         '<button class="close-x" type="button" aria-label="' + L.close + '">' + ICON_X + '</button></div>';
     }
     var kicker = (card.querySelector('.card-kicker') || {}).textContent || '';
