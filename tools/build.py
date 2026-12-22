@@ -75,7 +75,7 @@ def page(C, lang):
     days_h = "".join(f"<th scope=\"col\">{d}</th>" for d in A["days"])
     slots = "".join(f'<tr><th scope="row">{s}</th>' + "".join(f'<td class="{x}">{"●" if x=="on" else "／"}</td>' for x in v) + "</tr>" for s, v in A["slots"])
     info_rows = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in A["rows"])
-    news = "".join(f'<li><time datetime="{d}">{d.replace("-", ".")}</time><span>{t}</span></li>' for d, t in C.NEWS)
+    news = "".join(f'<li><time datetime="{d}">{d.replace("-", ".")}</time><span>{t}</span></li>' for d, t in C.NEWS[:2])  # show the latest 2 only
     links = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for u, t, s in C.LINKS)
     R = C.RESERVE
     F = C.FOOT
