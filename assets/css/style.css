@@ -268,13 +268,31 @@ html[lang=en] .info-list li b{width:104px}
 
 /* ---------- Reserve ---------- */
 .reserve-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
-.reserve-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px}
-.reserve-card b{font-family:var(--mincho);font-size:17px;font-weight:600}
-.reserve-card p{margin:0;font-size:13.5px;color:var(--ink-2)}
-.reserve-card .tel{font-family:var(--mincho);font-size:clamp(26px,2.8vw,32px);color:var(--accent);text-decoration:none;letter-spacing:.04em;line-height:1.3}
-.reserve-card .btn{margin-top:auto;align-self:flex-start;padding:10px 18px;font-size:13.5px}
-.reserve-card .fine{font-size:12px;color:var(--ink-3)}
-@media (max-width:900px){.reserve-grid{grid-template-columns:1fr}}
+.reserve-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:border-color .2s}
+.reserve-card:hover{border-color:var(--accent)}
+.r-icon{width:40px;height:40px;border-radius:50%;background:var(--rose-soft);color:var(--accent);display:grid;place-items:center;flex-shrink:0}
+.r-icon svg{width:18px;height:18px}
+.reserve-card.main .r-icon{background:var(--accent);color:#fff}
+.r-body{display:flex;flex-direction:column;gap:6px;flex:1}
+.r-body b{font-family:var(--mincho);font-size:17px;font-weight:600}
+.r-body .tel{font-family:var(--mincho);font-size:clamp(24px,2.6vw,30px);color:var(--accent);letter-spacing:.04em;line-height:1.3}
+.r-body .short{display:none}
+.r-body .long{font-size:13.5px;color:var(--ink-2);line-height:1.75}
+.r-body .fine{font-size:12px;color:var(--ink-3)}
+.r-btn{margin-top:auto;align-self:flex-start;border:1px solid var(--ink);border-radius:999px;padding:8px 16px;font-size:13px}
+.reserve-card:hover .r-btn{background:var(--ink);color:#fff}
+.r-go{display:none}
+@media (max-width:900px){
+  .reserve-grid{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden}
+  .reserve-card{flex-direction:row;align-items:center;gap:14px;padding:14px 16px;border:0;border-radius:0;border-bottom:1px solid var(--line)}
+  .reserve-card:last-child{border-bottom:0}
+  .r-body{gap:1px}
+  .r-body b{font-size:15px}
+  .r-body .tel{font-size:20px}
+  .r-body .short{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.6}
+  .r-body .long,.r-btn{display:none}
+  .r-go{display:block;font-size:24px;color:var(--ink-3);line-height:1}
+}
 
 /* ---------- News + recruit ---------- */
 .news-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}

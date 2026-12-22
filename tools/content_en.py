@@ -248,6 +248,7 @@ ACCESS = dict(
 )
 
 RESERVE = dict(
+    tel_s="All visits are by appointment. Please call first.", web_s="Check availability and book tentatively, then call to confirm.", mail_s="Replies can be slow. If it is urgent, please call.",
     tel_t="Book by phone", tel_p="All visits are by appointment. Please call first. We like to talk face to face, so consultations are booked by phone too. Staff mainly speak Japanese.",
     web_t="Online tentative booking", web_p="You can check availability online. After a tentative online booking, please always call us during office hours to confirm; unconfirmed bookings may not be seen. Appointments are unhurried, so please allow one to two hours.",
     web_btn="Check availability on AirRESERVE (external, Japanese)",
