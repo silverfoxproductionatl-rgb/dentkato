@@ -63,11 +63,12 @@ TREAT = [
 <p>We start by listening carefully to your story. While we talk, we watch your expressions and how you use your body, which tells us about your chewing habits. That is why each appointment is unhurried. Long standing habits are often involved, so we also ask you to work on your daily routine with us.</p>
 <p>When adjusting a bite, we photograph your full standing posture and check how you sit in a special chair. Your bite is then corrected to match a healthy posture.</p>
 <div class="pair portrait"><figure><img src="{I}posture-1.jpg" alt="Full body posture photograph" loading="lazy"><figcaption>Standing posture check</figcaption></figure><figure><img src="{I}posture-2.jpg" alt="Posture check" loading="lazy"><figcaption>Posture check</figcaption></figure></div>
+<figure style="margin:14px 0"><img src="{I}articulator.jpg" alt="Bite analysis with an articulator" loading="lazy" style="max-width:320px;border-radius:4px"><figcaption class="note">Bite analysis with an articulator</figcaption></figure>
 <p>Tests include CT imaging, panoramic head radiographs and lateral head radiographs. We also work with a body therapist to check things from several angles.</p>
 <h4>About BBO</h4>
 <p>Our bite treatment is based on BBO (Bio Balanced Occlusion) theory. We check the balance of your body and adjust your bite to suit you as an individual. When we recreate the bite you have while holding good posture, your body balance improves as well. A crooked face is almost always caused by the bite.</p>
 <p>Insurance based care does not allow enough time for this, so bite treatment is offered as private (self pay) care.</p>
-<p class="note">Reference: <a href="http://www.bbo-kamiawase.com/" target="_blank" rel="noopener">BBO study group patient site (Japanese)</a></p>""", "articulator.jpg"),
+<p class="note">Reference: <a href="http://www.bbo-kamiawase.com/" target="_blank" rel="noopener">BBO study group patient site (Japanese)</a></p>""", "illust/occlusion.svg"),
  ("perio", "Periodontal", "Gum disease treatment", "Our most important area of care. A dedicated hygienist works with you, and severe cases are welcome.", "周",
   f"""<p>Most of the success of gum treatment depends on your own daily habits: <b>1. sleep, 2. balanced nutrition, 3. an early morning routine</b>. Paying attention to these is the first thing we ask of you.</p>
 <p>Our role is to remove the buildup on your teeth and jawbone that you can no longer remove yourself. After that, you master your own home care. That is really all there is to it.</p>
@@ -80,7 +81,7 @@ TREAT = [
 <p>Bone lost to gum disease almost never comes back with brushing or cleaning alone. The bacteria and immune factors behind it stay with you for life, so regular maintenance is essential. The overall state of your fillings, crowns and dentures also has a big effect on the result.</p>
 <h4>Moderate gum disease case (Mr. D, 55)</h4>
 <div class="pair"><figure><img src="{I}perio-before.jpg" alt="Gums at the start of periodontal treatment" loading="lazy"><figcaption>July 2004, start of treatment (with tartar)</figcaption></figure><figure><img src="{I}perio-after.jpg" alt="Gums four months into treatment" loading="lazy"><figcaption>November 2004, four months later</figcaption></figure></div>
-<p class="note">Improvement comes from cleanings by the hygienist combined with daily brushing.</p>""", "perio-after.jpg"),
+<p class="note">Improvement comes from cleanings by the hygienist combined with daily brushing.</p>""", "illust/perio.svg"),
  ("caries", "General", "Cavities, tooth pain and children", "Most fillings are finished in one visit with a natural white result. Pain can also come from your bite.", "歯",
   f"""<h4>Cavity treatment</h4>
 <p>By 2021, Japanese elementary school children had only one or two cavities on average. Cavities have dropped sharply, yet many people redo the same treated teeth again and again because of poor care. Most fillings are completed in a single visit with a natural white finish.</p>
@@ -90,7 +91,7 @@ TREAT = [
 <p>Radiographs and scanned impressions make the cause clear. We use an articulator for a full bite analysis (BBO). Grinding can also cause cavity like pain, and a mouthguard can help. A balanced bite on both sides, top and bottom, is essential.</p>
 <p>If a tooth chips, we smooth any sharp edge, then restore the shape. If the break is large and painful, extraction may be needed. Chipped teeth also point to a significant bite problem.</p>
 <h4>Children's dentistry</h4>
-<p>We treat cavities and guide alignment so the adult teeth come in neatly, and we follow your child until all permanent teeth are in. If a front tooth is twisted, early orthodontic care is recommended, and clear aligners are now widely used.</p>""", "caries-after.jpg"),
+<p>We treat cavities and guide alignment so the adult teeth come in neatly, and we follow your child until all permanent teeth are in. If a front tooth is twisted, early orthodontic care is recommended, and clear aligners are now widely used.</p>""", "illust/caries.svg"),
  ("denture", "Denture", "Dentures (DS Denture)", "Struggling with your dentures? Talk to us. We also offer DS Dentures, precise dentures with no metal clasps.", "床",
   """<p>We often get calls asking how much dentures cost or how to get dentures that do not hurt. One look in your mouth tells us far more. Often we find options, and a tooth you thought had to go can be saved, which may mean you do not need dentures at all. Talking with us is the first step.</p>
 <h4>Comprehensive care</h4>
@@ -99,7 +100,7 @@ TREAT = [
 <h4>DS Denture</h4>
 <p>A precise denture with no clasps hooking onto your teeth. It stays in place by suction and puts less strain on your remaining teeth. It is thin, looks natural and feels comfortable, and patients like it.</p>
 <h4>About implants</h4>
-<p>Dr. Kato trained in oral surgery but focuses entirely on saving natural teeth, so she does not place implants. If you would like implants, we can refer you to a specialist oral surgeon affiliated with Tokyo Medical and Dental University, her senior colleague from her university years.</p>""", "office.jpg"),
+<p>Dr. Kato trained in oral surgery but focuses entirely on saving natural teeth, so she does not place implants. If you would like implants, we can refer you to a specialist oral surgeon affiliated with Tokyo Medical and Dental University, her senior colleague from her university years.</p>""", "illust/denture.svg"),
  ("aligner", "Aligner", "Clear aligners", "Clear aligners that move your teeth discreetly. Take them out to eat and brush.", "列",
   f"""<p>SureSmile Aligner straightens teeth with clear, removable trays instead of wires. The movement from start to finish is planned from your data, and you switch to a new tray every two to three weeks. Trays need to be worn at least 18 hours a day.</p>
 <h4>Process</h4>
@@ -111,38 +112,38 @@ TREAT = [
 <p><b>How long does it take?</b><br>It depends on your teeth. Teeth move at the same speed as with traditional braces, and a device called Vpro can speed things up.</p>
 <p><b>How much does it cost?</b><br>It depends on your case, but it is generally less expensive than traditional braces.</p>
 <h4>Results with aligners (formerly Star Align)</h4>
-<div class="pair"><figure><img src="{I}aligner-before.jpg" alt="Teeth before aligner treatment" loading="lazy"><figcaption>Before: two upper right front teeth out of line</figcaption></figure><figure><img src="{I}aligner-after.jpg" alt="Teeth two years into aligner treatment" loading="lazy"><figcaption>Two years later: the front teeth are moving into place</figcaption></figure></div>""", "aligner-after.jpg"),
+<div class="pair"><figure><img src="{I}aligner-before.jpg" alt="Teeth before aligner treatment" loading="lazy"><figcaption>Before: two upper right front teeth out of line</figcaption></figure><figure><img src="{I}aligner-after.jpg" alt="Teeth two years into aligner treatment" loading="lazy"><figcaption>Two years later: the front teeth are moving into place</figcaption></figure></div>""", "illust/aligner.svg"),
  ("whitening", "Whitening", "Whitening", "Choose in office whitening at the clinic or home whitening with a custom tray.", "白",
   f"""<p>There are two types: <b>in office whitening</b> done at the clinic, and <b>home whitening</b>, where you take the gel home and use it yourself.</p>
 <div class="pair"><figure><img src="{I}whitening-before.jpg" alt="Teeth before whitening" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="{I}whitening-after.jpg" alt="Teeth after whitening" loading="lazy"><figcaption>After</figcaption></figure></div>
 <p class="note">Photos cannot show color precisely, so please treat them as a rough guide.</p>
 <figure style="margin:14px 0"><img src="{I}mouthtray.jpg" alt="Custom tray for home whitening" loading="lazy" style="max-width:260px;border-radius:4px"><figcaption class="note">Whitening tray</figcaption></figure>
-<p>If you are worried about sensitivity or anything else, just ask.</p>""", "mouthtray.jpg"),
+<p>If you are worried about sensitivity or anything else, just ask.</p>""", "illust/whitening.svg"),
  ("prevent", "Prevention", "Prevention and cleaning", "Learning to brush well every day and coming in for regular maintenance are both essential.", "防",
   """<p>Preventing cavities and gum disease takes two things: mastering your own daily brushing, and visiting the dentist regularly for maintenance. Everyone is busy these days, so we have made our office an easy place to drop by.</p>
 <h4>Counseling and cleaning</h4>
 <p>Ask us about anything. Consultations are free.</p>
 <p>Have you ever had a cleaning and seen bright red when you rinsed? That is the result of conditions you have built up in your mouth yourself.</p>
 <p>We explain what we find in detail and give advice on brushing, diet, daily patterns and simple training that suits you, treating not just your mouth but your whole body.</p>
-<div class="video"><iframe data-src="https://www.youtube-nocookie.com/embed/u7HOwxMdU9s?start=4&amp;rel=0" title="Preventive dentistry video" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>""", "microscope.jpg"),
+<div class="video"><iframe data-src="https://www.youtube-nocookie.com/embed/u7HOwxMdU9s?start=4&amp;rel=0" title="Preventive dentistry video" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>""", "illust/prevent.svg"),
  ("nutrition", "Nutrition", "Nutritional blood testing", "Offered since 2021. Learn your vitamin and mineral balance and how healthy you really are.", "養",
   f"""<p>Orthomolecular nutrition has long been ignored in dentistry. We believe a nutritional approach belongs in every field of medicine, and a growing number of overseas studies report major results with hard to treat and unexplained conditions when doctors and dentists apply it.</p>
 <h4>Take a fresh look at what you eat</h4>
 <p>The goal is not to find disease, but to find the nutritional gaps that lead to it. This is not a standard health checkup. Irregular hours, mental and physical stress, too little sleep: do any of these sound familiar? Try fixing them one at a time.</p>
 <div class="pair"><figure><img src="{I}blood-test.jpg" alt="Nutrition resources in the office" loading="lazy"></figure><figure><img src="{I}supplement.jpg" alt="Supplements" loading="lazy"></figure></div>
 <h4>Supplements to fill the gaps</h4>
-<p>Almost everyone we have tested has had some shortfall. Replenishing vitamins and minerals is very important for feeling better. We sell professional grade supplements in the office (available only through medical and dental clinics). Adding Kampo herbal medicine makes them even more effective.</p>""", "supplement.jpg"),
+<p>Almost everyone we have tested has had some shortfall. Replenishing vitamins and minerals is very important for feeling better. We sell professional grade supplements in the office (available only through medical and dental clinics). Adding Kampo herbal medicine makes them even more effective.</p>""", "illust/nutrition.svg"),
  ("seitai", "Body balance", "Body therapy (seitai)", "Once a month a body therapist visits (usually the third Thursday) to help balance your body and bite.", "整",
   f"""<p>Once a month, usually on the third Thursday, a professional body therapist (seitai practitioner) comes to the office. People with bite problems often have an imbalanced body, so we have them checked.</p>
 <p>Even a slight tilt of the body changes the position of the head, and with it the bite. When the whole body is in balance, the bite improves and people very often feel better overall.</p>
 <figure style="margin:14px 0"><img src="{I}seitai.jpg" alt="Body therapy session in the office" loading="lazy" style="max-width:280px;border-radius:4px"></figure>
-<div class="callout">Body therapy: 30 minutes, ¥5,500</div>""", "seitai.jpg"),
+<div class="callout">Body therapy: 30 minutes, ¥5,500</div>""", "illust/seitai.svg"),
  ("superlizer", "Super Lizer", "Super Lizer infrared therapy", "Gentle near infrared light improves circulation and relaxes tension around the jaw and mouth.", "温",
   f"""<p>Super Lizer is a light therapy device widely used in medicine. It is not a dangerous laser. It shines a warm infrared light whose wavelength (near infrared, 0.6 to 1.6 μm) reaches below the skin, warming deeper tissue and improving blood flow. Better circulation supports the body's own healing and eases tension, which can relieve pain and strengthen immunity.</p>
 <div class="pair portrait"><figure><img src="{I}superlizer-1.jpg" alt="Super Lizer PX unit" loading="lazy"></figure><figure><img src="{I}superlizer-2.jpg" alt="Super Lizer applicators" loading="lazy"></figure></div>
 <h4>Use in dentistry</h4>
 <p>Shining the light near the stellate ganglion at the base of the neck calms the sympathetic nerves and improves circulation, so oxygen and nutrients travel better. In dentistry we use it during jaw joint and bite treatment to relax the jaw, mouth and surrounding muscles.</p>
-<p>It is also used in orthopedics, rehabilitation, pain clinics and professional sports, and is said to help with headaches, frozen shoulder, dizziness, joint pain, whiplash, tinnitus and jaw joint disorders.</p>""", "superlizer-1.jpg"),
+<p>It is also used in orthopedics, rehabilitation, pain clinics and professional sports, and is said to help with headaches, frozen shoulder, dizziness, joint pain, whiplash, tinnitus and jaw joint disorders.</p>""", "illust/superlizer.svg"),
 ]
 
 ABOUT = [

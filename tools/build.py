@@ -28,8 +28,9 @@ def card_text(group, i, cid, kicker, title, lead, detail):
 
 def card_photo(group, cid, kicker, title, lead, img, pos, detail, P, src=None):
     src = src or f"{P}assets/img/{img}"
-    return f"""<article class="card reveal" data-group="{group}" id="c-{cid}" data-img="{src}" data-alt="{title}">
-  <div class="card-media"><img src="{src}" alt="{title}" loading="lazy" style="object-position:center {pos}"></div>
+    il = src.endswith(".svg")
+    return f"""<article class="card reveal" data-group="{group}" id="c-{cid}" data-img="{src}" data-alt="{title}"{' data-fit="contain"' if il else ''}>
+  <div class="card-media{' illust' if il else ''}"><img src="{src}" alt="{title}" loading="lazy" style="object-position:center {pos}"></div>
   <div class="card-body"><div class="card-kicker">{kicker}</div><h3 class="card-title">{title}</h3><p class="card-lead">{lead}</p></div>
   <div class="card-detail">{detail}</div>
 </article>"""
