@@ -26,6 +26,26 @@
   }
 
   /* ---------- reveal on scroll ---------- */
+  /* stagger index for the card sway inside each grid */
+  doc.querySelectorAll('.grid').forEach(function (g) { [].forEach.call(g.children, function (c, i) { c.style.setProperty('--i', i); }); });
+  /* idle hint: after a few quiet seconds, one visible card sways once */
+  if (!reduce) {
+    var idleT, lastSway = 0;
+    var hint = function () {
+      if (doc.body.classList.contains('viewer-lock') || Date.now() - lastSway < 6000) return;
+      var vis = [].filter.call(doc.querySelectorAll('.card[data-group]'), function (c) {
+        var r = c.getBoundingClientRect(); return r.top > 60 && r.bottom < window.innerHeight - 20;
+      });
+      if (!vis.length) return;
+      var c = vis[Math.floor(Math.random() * vis.length)];
+      c.classList.remove('sway'); void c.offsetWidth; c.classList.add('sway');
+      setTimeout(function () { c.classList.remove('sway'); }, 1200);
+      lastSway = Date.now();
+    };
+    var arm = function () { clearTimeout(idleT); idleT = setTimeout(hint, 3500); };
+    window.addEventListener('scroll', arm, { passive: true }); arm();
+    setInterval(function () { if (Date.now() - lastSway > 9000) hint(); }, 9000);
+  }
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
