@@ -31,7 +31,7 @@ def card_photo(group, cid, kicker, title, lead, img, pos, detail, P, src=None):
     il = src.endswith(".svg")
     return f"""<article class="card reveal" data-group="{group}" id="c-{cid}" data-img="{src}" data-alt="{title}"{' data-fit="contain"' if il else ''}>
   <div class="card-media{' illust' if il else ''}"><img src="{src}" alt="{title}" loading="lazy" style="object-position:center {pos}"></div>
-  <div class="card-body"><div class="card-kicker">{kicker}</div><h3 class="card-title">{title}</h3><p class="card-lead">{lead}</p></div>
+  <div class="card-body"><h3 class="card-title">{title}</h3><p class="card-lead">{lead}</p></div>
   <div class="card-detail">{detail}</div>
 </article>"""
 
@@ -150,14 +150,14 @@ def page(C, lang):
 
 <section class="section alt" id="treatment">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">{S["treat_eyebrow"]}</p><h2>{S["treat_h"]}</h2><p class="sec-lead">{S["treat_lead"]}</p></div>
+    <div class="sec-head"><h2>{S["treat_h"]}</h2><p class="sec-lead">{S["treat_lead"]}</p></div>
     <div class="grid grid-5">{treat}</div>
   </div>
 </section>
 
 <section class="section" id="consult">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Consultation</p><h2>{S["consult_h"]}</h2><p class="sec-lead">{S["consult_lead"]}</p></div>
+    <div class="sec-head"><h2>{S["consult_h"]}</h2><p class="sec-lead">{S["consult_lead"]}</p></div>
     <div class="consult">{consult}</div>
   </div>
 </section>
@@ -166,27 +166,27 @@ def page(C, lang):
   <div class="wrap">
     <div class="message reveal">
       <figure><img src="{P}assets/img/director.jpg" alt="{msg["name"]}" loading="lazy" width="320" height="426"><figcaption>{msg["name"]}<small>{msg["role"]}</small></figcaption></figure>
-      <div class="msg-body"><p class="eyebrow">Message</p><blockquote>{msg["quote"]}</blockquote>{"".join(f"<p>{b}</p>" for b in msg["body"])}</div>
+      <div class="msg-body"><blockquote>{msg["quote"]}</blockquote>{"".join(f"<p>{b}</p>" for b in msg["body"])}</div>
     </div>
-    <div class="sec-head"><p class="eyebrow">{S["about_eyebrow"]}</p><h2>{S["about_h"]}</h2></div>
+    <div class="sec-head"><h2>{S["about_h"]}</h2></div>
     <div class="grid grid-3">{about}</div>
-    <div class="sec-head sub-head"><p class="eyebrow">{S["equip_eyebrow"]}</p><h2>{S["equip_h"]}</h2><p class="sec-lead">{S["equip_lead"]}</p></div>
+    <div class="sec-head sub-head"><h2>{S["equip_h"]}</h2><p class="sec-lead">{S["equip_lead"]}</p></div>
     <div class="grid grid-3 small">{equip}</div>
   </div>
 </section>
 
 <section class="section alt" id="flow">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">{S["flow_eyebrow"]}</p><h2>{S["flow_h"]}</h2><p class="sec-lead">{S["flow_lead"]}</p></div>
+    <div class="sec-head"><h2>{S["flow_h"]}</h2><p class="sec-lead">{S["flow_lead"]}</p></div>
     <div class="grid grid-5">{flow}</div>
-    <div class="sec-head sub-head"><p class="eyebrow">{S["care_eyebrow"]}</p><h2>{S["care_h"]}</h2><p class="sec-lead">{S["care_lead"]}</p></div>
+    <div class="sec-head sub-head"><h2>{S["care_h"]}</h2><p class="sec-lead">{S["care_lead"]}</p></div>
     <div class="grid grid-3 small">{vids}</div>
   </div>
 </section>
 
 <section class="section" id="price">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">{S["price_eyebrow"]}</p><h2>{S["price_h"]}</h2><p class="sec-lead">{PR["tax"]}</p></div>
+    <div class="sec-head"><h2>{S["price_h"]}</h2><p class="sec-lead">{PR["tax"]}</p></div>
     <div class="price-grid">
       <div class="price-table reveal"><h3>{PR["ins_title"]}</h3><dl>{rows(PR["ins"])}</dl></div>
       <div class="price-table reveal"><h3>{PR["self_title"]}</h3><dl>{rows(PR["self"])}</dl></div>
@@ -200,7 +200,7 @@ def page(C, lang):
 
 <section class="section" id="access">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">{S["access_eyebrow"]}</p><h2>{S["access_h"]}</h2></div>
+    <div class="sec-head"><h2>{S["access_h"]}</h2></div>
     <div class="access">
       <div>
         <ul class="info-list">{info_rows}</ul>
@@ -215,7 +215,7 @@ def page(C, lang):
 
 <section class="section alt" id="reserve">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">{S["reserve_eyebrow"]}</p><h2>{S["reserve_h"]}</h2></div>
+    <div class="sec-head"><h2>{S["reserve_h"]}</h2></div>
     <div class="reserve-grid">
       <div class="reserve-card"><b>{R["tel_t"]}</b><a class="tel" href="{tel_href}">{tel_txt}</a><p>{R["tel_p"]}</p></div>
       <div class="reserve-card"><b>{R["web_t"]}</b><p>{R["web_p"]}</p><a class="btn" href="https://airrsv.net/dentkatorsv/calendar" target="_blank" rel="noopener">{R["web_btn"]}</a></div>
@@ -226,8 +226,8 @@ def page(C, lang):
 
 <section class="section" id="news">
   <div class="wrap news-grid">
-    <div><div class="sec-head"><p class="eyebrow">{S["news_eyebrow"]}</p><h2>{S["news_h"]}</h2></div><ul class="news">{news}</ul></div>
-    <div id="recruit"><div class="sec-head"><p class="eyebrow">{S["recruit_eyebrow"]}</p><h2>{S["recruit_h"]}</h2></div><div class="grid">{recruit}</div></div>
+    <div><div class="sec-head"><h2>{S["news_h"]}</h2></div><ul class="news">{news}</ul></div>
+    <div id="recruit"><div class="sec-head"><h2>{S["recruit_h"]}</h2></div><div class="grid">{recruit}</div></div>
   </div>
 </section>
 </main>
