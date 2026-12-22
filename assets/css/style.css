@@ -124,7 +124,7 @@ html[lang=en] .hero h1{letter-spacing:0;line-height:1.2}
   .grid-3:not(.small)>.card:first-child:nth-last-child(odd):not(.text) .card-body{justify-content:center}
   .grid-3:not(.small)>.card:first-child:nth-last-child(odd) .card-lead,.grid-5>.card:first-child:nth-last-child(odd) .card-lead{-webkit-line-clamp:3}
 }
-@media (max-width:340px){.grid.small{grid-template-columns:repeat(2,1fr)}}
+
 .card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);cursor:pointer;overflow:hidden;color:inherit;transition:border-color .25s,transform .35s var(--ease);-webkit-tap-highlight-color:transparent;min-width:0}
 .card:hover{border-color:#c9b9a9;transform:translateY(-2px)}
 .card-media{aspect-ratio:4/3;overflow:hidden;background:var(--washi-2)}
