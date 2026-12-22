@@ -18,6 +18,7 @@ HERO = dict(
     h1='Keep your own teeth.<br><em>Drill less.</em><br><em>Extract less.</em>',
     sub="We care for your whole body, starting with your mouth. Bite treatment and gum treatment are at the heart of our work, and we take the time to listen before deciding on a treatment plan together with you.",
     cta1="+81 3 3502 5952", cta1s="Call to book", cta2="Free consultation",
+    cta_web="Book online", cta_mail="Email us", cta_note="Online bookings are tentative. Please call during office hours to confirm.", drawer_t="Book & contact",
     facts=["3 min walk from JR Shimbashi Sta.", "Right at Uchisaiwaicho Sta. Exit A2", "By appointment (emergencies welcome)", "Japanese health insurance accepted"],
     cap="Waiting room, 2F Otsuka Bldg., Shimbashi", portrait="Dr. Kazuko Kato, Director",
 )

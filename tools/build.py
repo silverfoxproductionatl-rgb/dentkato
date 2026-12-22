@@ -18,6 +18,9 @@ def ver(p):
 
 TEL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
 
+CAL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
+MAIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'
+
 
 def card_text(group, i, cid, kicker, title, lead, detail):
     return f"""<article class="card text reveal" data-group="{group}" id="c-{cid}">
@@ -130,7 +133,7 @@ def page(C, lang):
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="{M["menu"]}"><span></span><span></span><span></span></button></nav>
   </div>
 </header>
-<div class="drawer" id="drawer"><ul>{drawer}</ul></div>
+<div class="drawer" id="drawer"><div class="drawer-contact"><a class="btn primary" href="{tel_href}">{TEL_SVG}<span>{tel_txt}</span></a><a class="btn" href="https://airrsv.net/dentkatorsv/calendar" target="_blank" rel="noopener">{CAL_SVG}<span>{C.HERO["cta_web"]}</span></a><a class="btn" href="mailto:k-kato@k5.dion.ne.jp">{MAIL_SVG}<span>{C.HERO["cta_mail"]}</span></a></div><ul>{drawer}</ul></div>
 
 <main id="main">
 <div class="proposal-bar">{M["proposal"]}</div>
@@ -140,7 +143,11 @@ def page(C, lang):
   <div class="hero-text"><div class="wrap">
     <h1>{C.HERO["h1"]}</h1>
     <p class="hero-sub">{C.HERO["sub"]}</p>
-    <div class="hero-cta"><a class="btn primary" href="{tel_href}">{TEL_SVG}<span>{C.HERO["cta1"]} <small>{C.HERO["cta1s"]}</small></span></a><a class="btn ghost" href="#treatment">{S["treat_h"]}</a></div>
+    <div class="hero-cta">
+      <a class="btn primary tel-cta" href="{tel_href}">{TEL_SVG}<span>{C.HERO["cta1"]} <small>{C.HERO["cta1s"]}</small></span></a>
+      <div class="cta-pair"><a class="btn ghost" href="https://airrsv.net/dentkatorsv/calendar" target="_blank" rel="noopener">{CAL_SVG}<span>{C.HERO["cta_web"]}</span></a><a class="btn ghost" href="mailto:k-kato@k5.dion.ne.jp">{MAIL_SVG}<span>{C.HERO["cta_mail"]}</span></a></div>
+    </div>
+    <p class="cta-note">{C.HERO["cta_note"]}</p>
     <ul class="facts">{facts}</ul>
   </div></div>
 </section>

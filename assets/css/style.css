@@ -89,7 +89,20 @@ html[lang=en] .hero h1{letter-spacing:0;line-height:1.2}
 .hero h1 em{font-style:normal;color:#f3cdbf}
 .hero h1 .nw{white-space:nowrap;display:inline-block}
 .hero-sub{color:rgba(255,255,255,.9);font-size:15.5px;margin:0 0 24px;max-width:520px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.hero-cta{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:460px;margin-bottom:8px}
+.hero-cta .btn{width:100%}
+.tel-cta{padding:14px 22px;font-size:16px}
+.cta-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cta-pair .btn span{white-space:nowrap}
+@media (max-width:560px){.cta-pair .btn{padding:11px 8px;font-size:13.5px;letter-spacing:0;gap:6px}.cta-pair .btn svg{width:15px;height:15px}}
+@media (max-width:370px){.cta-pair .btn{font-size:12.5px}.cta-pair .btn svg{display:none}}
+.cta-pair .btn{padding:11px 12px;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.cta-note{font-size:12px;color:rgba(255,255,255,.78);margin:0 0 18px;max-width:460px}
+.drawer-contact{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px var(--pad-x) 4px}
+.drawer .drawer-contact .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:10px 12px;font-size:13.5px;border-bottom:1px solid var(--ink)}
+.drawer .drawer-contact .btn.primary{border-color:var(--accent);color:#fff}
+.drawer-contact{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.drawer-contact .btn.primary{grid-column:1/-1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;text-decoration:none;font-size:14.5px;letter-spacing:.05em;border:1px solid var(--ink);color:var(--ink);background:transparent;transition:.2s;cursor:pointer}
 .btn:hover{background:var(--ink);color:#fff}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -104,7 +117,6 @@ html[lang=en] .hero h1{letter-spacing:0;line-height:1.2}
 @media (max-width:720px){
   .hero{min-height:calc(100svh - var(--header-h) - 26px)}
   .hero-media::after{background:linear-gradient(0deg,rgba(24,18,15,.78) 0%,rgba(24,18,15,.45) 50%,rgba(24,18,15,.05) 85%)}
-  .hero-cta .btn{flex:1 1 100%}
 }
 
 /* ---------- Cards (common component) ---------- */
