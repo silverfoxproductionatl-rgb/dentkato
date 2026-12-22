@@ -159,13 +159,6 @@ def page(C, lang):
   </div>
 </section>
 
-<section class="section" id="consult">
-  <div class="wrap">
-    <div class="sec-head"><h2>{S["consult_h"]}</h2><p class="sec-lead">{S["consult_lead"]}</p></div>
-    <div class="consult">{consult}</div>
-  </div>
-</section>
-
 <section class="section" id="about">
   <div class="wrap">
     <div class="sec-head"><h2>{S["about_h"]}</h2></div>
@@ -175,16 +168,21 @@ def page(C, lang):
   </div>
 </section>
 
-<section class="section alt" id="flow">
+<section class="section alt" id="consult">
   <div class="wrap">
-    <div class="sec-head"><h2>{S["flow_h"]}</h2><p class="sec-lead">{S["flow_lead"]}</p></div>
-    <div class="grid grid-5">{flow}</div>
-    <div class="sec-head sub-head"><h2>{S["care_h"]}</h2><p class="sec-lead">{S["care_lead"]}</p></div>
-    <div class="grid grid-3 small">{vids}</div>
+    <div class="sec-head"><h2>{S["consult_h"]}</h2><p class="sec-lead">{S["consult_lead"]}</p></div>
+    <div class="consult">{consult}</div>
   </div>
 </section>
 
-<section class="section" id="price">
+<section class="section" id="flow">
+  <div class="wrap">
+    <div class="sec-head"><h2>{S["flow_h"]}</h2><p class="sec-lead">{S["flow_lead"]}</p></div>
+    <div class="grid grid-5">{flow}</div>
+  </div>
+</section>
+
+<section class="section alt" id="price">
   <div class="wrap">
     <div class="sec-head"><h2>{S["price_h"]}</h2><p class="sec-lead">{PR["tax"]}</p></div>
     <div class="price-grid">
@@ -224,12 +222,20 @@ def page(C, lang):
   </div>
 </section>
 
-<section class="section" id="news">
+<section class="section" id="care">
+  <div class="wrap">
+    <div class="sec-head"><h2>{S["care_h"]}</h2><p class="sec-lead">{S["care_lead"]}</p></div>
+    <div class="grid grid-3 small">{vids}</div>
+  </div>
+</section>
+
+<section class="section alt" id="news">
   <div class="wrap news-grid">
     <div><div class="sec-head"><h2>{S["news_h"]}</h2></div><ul class="news">{news}</ul></div>
     <div id="recruit"><div class="sec-head"><h2>{S["recruit_h"]}</h2></div><div class="grid">{recruit}</div></div>
   </div>
 </section>
+
 </main>
 
 <footer class="site-footer">

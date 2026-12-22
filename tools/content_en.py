@@ -12,7 +12,7 @@ META = dict(
 )
 
 NAV = [("#treatment", "Treatment"), ("#about", "About"), ("#flow", "Your Visit"), ("#price", "Fees"), ("#access", "Hours & Access"), ("#recruit", "Careers")]
-DRAWER = NAV + [("#reserve", "Book & Contact"), ("#news", "News")]
+DRAWER = NAV + [("#care", "Home care"), ("#reserve", "Book & Contact"), ("#news", "News")]
 
 HERO = dict(
     h1='Keep your own teeth.<br><em>Drill less.</em><br><em>Extract less.</em>',
