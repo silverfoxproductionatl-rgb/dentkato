@@ -117,6 +117,31 @@ ART["superlizer"] = ("スーパーライザー", blob(200, 150, 124, 108, "#f3e6
     + "".join(f'<path d="M{200 + 66 * math.cos(a):.1f},{150 + 66 * math.sin(a):.1f} L{200 + 98 * math.cos(a):.1f},{150 + 98 * math.sin(a):.1f}" stroke="{LINE}" stroke-width="2.4"/>'
               for a in [i * math.pi / 4 + math.pi / 8 for i in range(8)]))
 
+# 11 floss: two teeth with floss between them
+ART["floss"] = ("デンタルフロス", blob(200, 150, 124, 106, SOFT) + tooth(156, 160, .9) + tooth(244, 160, .9) +
+    f'<path d="M150,64 C176,96 196,108 200,150 C204,108 224,96 250,64" stroke="{SAGE}" stroke-width="2.6"/>'
+    f'<path d="M140,58 l10,6 M250,64 l10,-6" stroke="{SAGE}" stroke-width="2.6"/>' + sparkle(300, 92, 9))
+
+# 12 interdental brush: small brush going between two teeth
+def ibrush():
+    out = [f'<g transform="rotate(-28 238 196)"><rect x="232" y="196" width="12" height="80" rx="6" fill="{CREAM}" stroke="{LINE}" stroke-width="2.2"/>',
+           f'<path d="M238,196 V128" stroke="{LINE}" stroke-width="1.8"/>']
+    for k in range(9):
+        y = 132 + k * 7
+        w = 9 - abs(k - 4) * 0.9
+        out.append(f'<path d="M{238 - w:.1f},{y} H{238 + w:.1f}" stroke="{GOLD}" stroke-width="2"/>')
+    out.append('</g>')
+    return "".join(out)
+ART["interdental"] = ("歯間ブラシ", blob(200, 150, 124, 106, SAGE_SOFT) + tooth(152, 150, .85) + tooth(232, 150, .85) + ibrush() + sparkle(108, 92, 8))
+
+# 13 brushing: toothbrush on the gum line with the two lines to focus on
+ART["brushing"] = ("歯磨きのポイント", blob(200, 150, 124, 106, SOFT) + tooth(176, 156, 1.05) +
+    f'<path d="M134,196 C160,186 192,186 218,196" stroke="#6f8fb0" stroke-width="3" stroke-dasharray="1 7"/>'
+    f'<path d="M216,110 C222,140 222,170 216,196" stroke="#c0675a" stroke-width="3" stroke-dasharray="1 7"/>'
+    f'<g transform="rotate(30 290 150)"><rect x="278" y="118" width="22" height="150" rx="11" fill="{CREAM}" stroke="{LINE}" stroke-width="2.4"/>'
+    f'<rect x="274" y="92" width="30" height="36" rx="6" fill="{SAGE_SOFT}" stroke="{LINE}" stroke-width="2.2"/>'
+    f'<path d="M281,92 v-13 M289,92 v-15 M297,92 v-13" stroke="{LINE}" stroke-width="2.2"/></g>')
+
 for key, (title, body) in ART.items():
     (OUT / f"{key}.svg").write_text(svg(body, title), encoding="utf-8")
 print("wrote", len(ART), "illustrations to", OUT)

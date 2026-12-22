@@ -57,7 +57,7 @@ def page(C, lang):
     flow = "\n".join(card_text("flow", i + 1, cid, k, t, l, d) for i, (cid, k, t, l, g, d) in enumerate(C.FLOW))
     vids = "\n".join(card_photo("care", vid, k, t, l, None, "center",
                       f'<div class="video"><iframe data-src="https://www.youtube-nocookie.com/embed/{vid}?rel=0" title="{t}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>{steps}',
-                      P, src=f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg") for vid, k, t, l, steps in C.VIDEOS)
+                      P, src=f"{P}assets/img/illust/{k.lower()}.svg") for vid, k, t, l, steps in C.VIDEOS)
     rc = C.RECRUIT
     recruit = card_text("recruit", 1, rc[0], rc[1], rc[2], rc[3], rc[5])
 
@@ -82,7 +82,7 @@ def page(C, lang):
         "@context": "https://schema.org", "@type": "Dentist",
         "name": "かとうかずこデンタルオフィス" if not en else "Kato Kazuko Dental Office",
         "alternateName": "Kato Kazuko Dental Office" if not en else "かとうかずこデンタルオフィス",
-        "url": url, "telephone": "+81-3-3502-5952", "image": BASE_URL + "assets/img/office.jpg",
+        "url": url, "telephone": "+81-3-3502-5952", "image": BASE_URL + "assets/img/hero.jpg",
         "address": {"@type": "PostalAddress", "postalCode": "105-0004", "addressRegion": "東京都", "addressLocality": "港区",
                     "streetAddress": "新橋1-18-19 大塚ビル2F", "addressCountry": "JP"},
         "geo": {"@type": "GeoCoordinates", "latitude": 35.66832, "longitude": 139.75630},
@@ -109,7 +109,7 @@ def page(C, lang):
 <meta property="og:title" content="{M["title"]}">
 <meta property="og:description" content="{M["desc"]}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE_URL}assets/img/office.jpg">
+<meta property="og:image" content="{BASE_URL}assets/img/hero.jpg">
 <meta property="og:locale" content="{"en_US" if en else "ja_JP"}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f5f0e8">
@@ -117,7 +117,7 @@ def page(C, lang):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="{P}assets/img/office.jpg">
+<link rel="preload" as="image" href="{P}assets/img/hero.jpg">
 <link rel="stylesheet" href="{P}assets/css/style.css?v={css_v}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
@@ -136,16 +136,13 @@ def page(C, lang):
 <div class="proposal-bar">{M["proposal"]}</div>
 
 <section class="hero" aria-label="{A["name"]}">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">{"Shimbashi, Tokyo" if en else "新橋の歯科医院"}</p>
-      <h1>{C.HERO["h1"]}</h1>
-      <p class="hero-sub">{C.HERO["sub"]}</p>
-      <div class="hero-cta"><a class="btn primary" href="{tel_href}">{TEL_SVG}<span>{C.HERO["cta1"]} <small>{C.HERO["cta1s"]}</small></span></a><a class="btn" href="#treatment">{S["treat_h"]}</a></div>
-      <ul class="facts">{facts}</ul>
-    </div>
-    <div class="hero-visual"><img src="{P}assets/img/office.jpg" alt="{C.HERO["cap"]}" width="787" height="293" fetchpriority="high"><p>{C.HERO["cap"]}</p></div>
-  </div>
+  <div class="hero-media"><img src="{P}assets/img/hero.jpg" alt="{C.HERO["cap"]}" fetchpriority="high"></div>
+  <div class="hero-text"><div class="wrap">
+    <h1>{C.HERO["h1"]}</h1>
+    <p class="hero-sub">{C.HERO["sub"]}</p>
+    <div class="hero-cta"><a class="btn primary" href="{tel_href}">{TEL_SVG}<span>{C.HERO["cta1"]} <small>{C.HERO["cta1s"]}</small></span></a><a class="btn ghost" href="#treatment">{S["treat_h"]}</a></div>
+    <ul class="facts">{facts}</ul>
+  </div></div>
 </section>
 
 <section class="section alt" id="treatment">
@@ -164,10 +161,6 @@ def page(C, lang):
 
 <section class="section" id="about">
   <div class="wrap">
-    <div class="message reveal">
-      <figure><img src="{P}assets/img/director.jpg" alt="{msg["name"]}" loading="lazy" width="320" height="426"><figcaption>{msg["name"]}<small>{msg["role"]}</small></figcaption></figure>
-      <div class="msg-body"><blockquote>{msg["quote"]}</blockquote>{"".join(f"<p>{b}</p>" for b in msg["body"])}</div>
-    </div>
     <div class="sec-head"><h2>{S["about_h"]}</h2></div>
     <div class="grid grid-3">{about}</div>
     <div class="sec-head sub-head"><h2>{S["equip_h"]}</h2><p class="sec-lead">{S["equip_lead"]}</p></div>
