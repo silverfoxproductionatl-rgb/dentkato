@@ -504,3 +504,9 @@ table.data th small{display:block;color:var(--ink-3);font-size:12px;white-space:
 @media (max-width:560px){.hero-recruit{top:12px;right:12px;gap:9px;padding:5px 14px 5px 5px}.hero-recruit img{width:42px;height:42px}.hero-recruit b{font-size:13.5px}.hero-recruit small{font-size:11px}}
 
 .step-art{width:150px;height:auto;margin:0 0 6px -8px}
+
+/* lead text: no stray last line of a few characters */
+.sec-head{max-width:860px}
+.sec-lead{text-wrap:balance;text-wrap:pretty}
+.sec-lead .nw{white-space:nowrap;display:inline-block}
+.prose .lead .nw{white-space:nowrap;display:inline-block}

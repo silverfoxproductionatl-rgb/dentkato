@@ -30,7 +30,7 @@ SEC = dict(
     treat_eyebrow="Treatment", treat_h="診療内容", treat_lead="咬み合わせ治療と歯周病治療が、オーラルケアの神髄。虫歯や歯周病を別々に治療するのではなく、咬み合わせを含めたトータルな治療で健康を目指します。",
     about_eyebrow="About", about_h="当院について",
     equip_eyebrow="Equipment", equip_h="三種の最新機器", equip_lead="CT・スキャナー・デジタルマイクロスコープの使用で、情報をより精密に得られ、より正確に精度良く治療が可能になりました。説明もしやすくなりました。",
-    flow_eyebrow="Flow", flow_h="治療の流れ", flow_lead="まずはお電話でご予約ください。その際には、気になる症状など簡単にお聞かせいただければと思います。",
+    flow_eyebrow="Flow", flow_h="治療の流れ", flow_lead="まずはお電話でご予約ください。<span class=\"nw\">その際には、</span><span class=\"nw\">気になる症状など</span><span class=\"nw\">簡単にお聞かせ</span><span class=\"nw\">いただければと思います。</span>",
     care_eyebrow="Home care", care_h="歯の磨き方", care_lead="ご自宅でのケアが、歯を守る一番のポイントです。動画でご覧ください。",
     price_eyebrow="Fees", price_h="治療金額の目安",
     access_eyebrow="Hours & Access", access_h="診療時間・アクセス",
