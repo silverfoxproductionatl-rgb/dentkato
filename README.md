@@ -42,3 +42,10 @@ CSS/JSのURLには内容ハッシュ `?v=` が付くため、更新後も古い�
 ## カバーページ（提案用の表紙）
 - 開いたときのカバー（オープニング）は本体の index.html と en/index.html に内蔵。同じブラウザでは1回だけ表示、約2.3秒で上に開く（タップ・スクロールですぐ開く）
 - `cover/` は必ずカバーから見せたいとき用のURL（本体へ転送し、カバーを再表示）: https://silverfoxproductionatl-rgb.github.io/dentkato/cover/
+
+## Individual pages (Japanese)
+- `python3 tools/build.py && python3 tools/pages.py` rebuilds the top pages, then every individual page, `sitemap.xml` and `data/redirects.tsv`.
+- Card pages (診療内容, 当院について, 設備, 治療の流れ, 料金, アクセス, 歯の磨き方, 求人) use the same text as the top page cards in `tools/content_ja.py`.
+- Pages carried over from the old site use `data/legacy-pages.json` (the clinic's own text from dentkato.com, cleaned only) and photos in `assets/img/legacy/`. URL list and names are in `GUIDE` / `TITLE_FIX` in `tools/pages.py`.
+- デンタルインフォメーション (info41 to info144) is not carried over; old links point to the top page.
+- `data/redirects.tsv`: old dentkato.com URL to new URL, for 301 redirects at launch.

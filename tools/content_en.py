@@ -272,7 +272,7 @@ RECRUIT = ("recruit-card", "Careers", "Hiring dental hygienists and assistants",
 <div class="sheet-foot"><a class="btn primary" href="tel:+81335025952">Call +81 3 3502 5952</a><a class="btn" href="mailto:k-kato@k5.dion.ne.jp?subject=Job%20application">Apply by email</a></div>""")
 
 LINKS = [("https://dentkato.com/blog/", "Director's blog", "Japanese"), ("https://ameblo.jp/dentkato", "Staff blog", "Japanese"),
-         ("https://dentkato.com/info.html", "Dental Information", "Our in office newsletter, No.41 to 144 (Japanese)"), ("https://g.page/r/CZQ3UXGKC4PWEAE/review", "Write a review", "Share your experience on Google")]
+         ("https://g.page/r/CZQ3UXGKC4PWEAE/review", "Write a review", "Share your experience on Google")]
 
 FOOT = dict(about="Drill as little as possible, keep your own teeth, and build health for your whole body starting with your mouth.", menu_t="Site menu", contact_t="Book and contact",
             copy="Copyright © 2012 KatoKazuko Dental Office All Rights Reserved.")

@@ -43,6 +43,21 @@ def card_photo(group, cid, kicker, title, lead, img, pos, detail, P, src=None):
 </article>"""
 
 
+MORE = {  # card id -> individual page (Japanese pages only)
+    **{c: f"shinryo/{c}/" for c in ["occlusion", "perio", "caries", "denture", "aligner", "whitening", "prevent", "nutrition", "seitai", "superlizer"]},
+    "rinen": "about/rinen/", "incho": "about/incho/", "whole": "about/zentai/",
+    "ct": "setsubi/ct/", "scanner": "setsubi/scanner/", "micro": "setsubi/nextvision/",
+    "first": "flow/", "flow-perio": "flow/", "flow-occ": "flow/", "flow-denture": "flow/", "maintenance": "flow/",
+    "recruit-card": "recruit/",
+}
+
+
+def more(cid, en):
+    if en or cid not in MORE:
+        return ""
+    return f'<p class="card-more"><a href="{MORE[cid]}">このページを開く ›</a></p>'
+
+
 def page(C, lang):
     en = lang == "en"
     P = "../" if en else ""
@@ -58,10 +73,10 @@ def page(C, lang):
     nav = "".join(f'<a class="nav-link" href="{h}">{t}</a>' for h, t in C.NAV)
     drawer = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in C.DRAWER)
 
-    treat = "\n".join(card_photo("treatment", cid, k, t, l, img, "center", d, P) for cid, k, t, l, g, d, img in C.TREAT)
-    about = "\n".join(card_photo("about", cid, k, t, l, img, pos, d, P) for cid, k, t, l, img, pos, d in C.ABOUT)
-    equip = "\n".join(card_photo("equipment", cid, k, t, l, img, IMG_POS.get(img, "center"), d, P) for cid, k, t, l, img, d in C.EQUIP)
-    flow = "\n".join(card_text("flow", i + 1, cid, k, t, l, d) for i, (cid, k, t, l, g, d) in enumerate(C.FLOW))
+    treat = "\n".join(card_photo("treatment", cid, k, t, l, img, "center", d + more(cid, en), P) for cid, k, t, l, g, d, img in C.TREAT)
+    about = "\n".join(card_photo("about", cid, k, t, l, img, pos, d + more(cid, en), P) for cid, k, t, l, img, pos, d in C.ABOUT)
+    equip = "\n".join(card_photo("equipment", cid, k, t, l, img, IMG_POS.get(img, "center"), d + more(cid, en), P) for cid, k, t, l, img, d in C.EQUIP)
+    flow = "\n".join(card_text("flow", i + 1, cid, k, t, l, d + more(cid, en)) for i, (cid, k, t, l, g, d) in enumerate(C.FLOW))
     vids = "\n".join(card_photo("care", vid, k, t, l, None, "center",
                       f'<div class="video"><iframe data-src="https://www.youtube-nocookie.com/embed/{vid}?rel=0" title="{t}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>{steps}',
                       P, src=f"{P}assets/img/illust/{k.lower()}.svg") for vid, k, t, l, steps in C.VIDEOS)
@@ -69,7 +84,7 @@ def page(C, lang):
     recruit = f"""<article class="card hcard reveal" data-group="recruit" id="c-{rc[0]}" data-img="{P}assets/img/staff.jpg" data-alt="{rc[2]}" data-pos="center 22%">
   <div class="card-media"><img src="{P}assets/img/staff.jpg" alt="{rc[2]}" loading="lazy" style="object-position:center 22%"></div>
   <div class="card-body"><h3 class="card-title">{rc[2]}</h3><p class="card-lead">{rc[3]}</p></div>
-  <div class="card-detail">{rc[5]}</div>
+  <div class="card-detail">{rc[5]}{more(rc[0], en)}</div>
 </article>"""
 
     consult = "".join(f'<div class="reveal"><b>{t}</b><span class="big">{b}</span><p>{p}</p></div>' for t, b, p in C.CONSULT)
@@ -256,14 +271,20 @@ def page(C, lang):
     <div class="recruit-row">{recruit}</div>
   </div>
 </section>
-
+{"" if en else """<section class="section compact" id="more">
+  <div class="wrap">
+    <div class="sec-head"><h2>くわしく知る</h2></div>
+    <nav class="more-links" aria-label="くわしく知る"><a href="guide/">当院の考え方・治療の説明<span>›</span></a><a href="media/">メディア掲載<span>›</span></a><a href="seminar/">メイクアップセミナー<span>›</span></a><a href="sitemap/">サイトマップ<span>›</span></a></nav>
+  </div>
+</section>
+"""}
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
       <div><span class="ft">{A["name"]}</span><p>{A["addr"] if en else A["zip"] + " " + A["addr"]}<br>TEL/FAX <a href="{tel_href}">{tel_txt}</a><br><a href="mailto:k-kato@k5.dion.ne.jp">k-kato@k5.dion.ne.jp</a></p></div>
-      <div><span class="ft">{F["menu_t"]}</span><ul>{foot_menu}</ul></div>
+      <div><span class="ft">{F["menu_t"]}</span><ul>{foot_menu}{"" if en else '<li><a href="sitemap/">サイトマップ</a></li>'}</ul></div>
       <div><span class="ft">{S["links_h"]}</span><ul>{links}</ul></div>
     </div>
     <div class="foot-bottom"><span>{F["copy"]}</span><span class="credit">Website designed by <a href="{credit_href}" target="_blank" rel="noopener"><b>Silver Fox Production ATL, Inc.</b></a></span></div>
