@@ -354,6 +354,10 @@ EQUIP_EXTRA = {
     "ct": '<figure class="photo-full"><img src="@@ROOT@@assets/img/xray-room.jpg" alt="エックス線撮影室の入口" loading="lazy" width="1600" height="1067"><figcaption>エックス線撮影室</figcaption></figure>',
 }
 
+ABOUT_EXTRA = {
+    "whole": '<figure class="photo-full"><img src="@@ROOT@@assets/img/treatment-room-wide.jpg" alt="診療室" loading="lazy" width="1600" height="1066"><figcaption>診療室</figcaption></figure>',
+}
+
 # ---------------------------------------------------------------- build
 PAGES = {}   # path -> (title, html)
 TITLES = {}  # path -> title (for sitemap and related lists)
@@ -407,7 +411,7 @@ def build_all():
     policy = [(u, legacy_title(f), "") for f, (u, c) in GUIDE.items() if c == "policy"] if FULL else []
     for cid, k, t, l, img, pos, d in C.ABOUT:
         fig = f'<figure class="sub-hero"><img src="@@ROOT@@assets/img/{img}" alt="{esc(t)}" style="object-position:{B.MODAL_POS.get(img, "center " + str(pos))}"></figure>'
-        body = article(fig + f'<p class="lead">{l}</p>{fix_card_html(d)}',
+        body = article(fig + f'<p class="lead">{l}</p>{fix_card_html(d)}{ABOUT_EXTRA.get(cid, "")}',
                        related("当院について", [x for x in about_items if x[0] != ABOUT_URL[cid]] + policy))
         add(ABOUT_URL[cid], t, plain(l), body, [("当院について", "about/" if FULL else "#about")])
     for cid, k, t, l, img, d in C.EQUIP:
