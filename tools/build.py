@@ -20,6 +20,8 @@ TEL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 
 # focal point for tall photos shown in wide card frames
 IMG_POS = {"scanner-primescan.jpg": "22%"}
+# framing used only in the opened card (the list card keeps its own position)
+MODAL_POS = {"director-kato.jpg": "center 30%"}
 CAL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
 MAIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'
 
@@ -34,7 +36,7 @@ def card_text(group, i, cid, kicker, title, lead, detail):
 def card_photo(group, cid, kicker, title, lead, img, pos, detail, P, src=None):
     src = src or f"{P}assets/img/{img}"
     il = src.endswith(".svg")
-    return f"""<article class="card reveal" data-group="{group}" id="c-{cid}" data-img="{src}" data-alt="{title}" data-pos="center {pos}"{' data-fit="contain"' if il else ''}>
+    return f"""<article class="card reveal" data-group="{group}" id="c-{cid}" data-img="{src}" data-alt="{title}" data-pos="{MODAL_POS.get(img, "center " + str(pos))}"{' data-fit="contain"' if il else ''}>
   <div class="card-media{' illust' if il else ''}"><img src="{src}" alt="{title}" loading="lazy" style="object-position:center {pos}"></div>
   <div class="card-body"><h3 class="card-title">{title}</h3><p class="card-lead">{lead}</p></div>
   <div class="card-detail">{detail}</div>
