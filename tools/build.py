@@ -18,6 +18,8 @@ def ver(p):
 
 TEL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
 
+# focal point for tall photos shown in wide card frames
+IMG_POS = {"scanner-primescan.jpg": "22%"}
 CAL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
 MAIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'
 
@@ -56,7 +58,7 @@ def page(C, lang):
 
     treat = "\n".join(card_photo("treatment", cid, k, t, l, img, "center", d, P) for cid, k, t, l, g, d, img in C.TREAT)
     about = "\n".join(card_photo("about", cid, k, t, l, img, pos, d, P) for cid, k, t, l, img, pos, d in C.ABOUT)
-    equip = "\n".join(card_photo("equipment", cid, k, t, l, img, "center", d, P) for cid, k, t, l, img, d in C.EQUIP)
+    equip = "\n".join(card_photo("equipment", cid, k, t, l, img, IMG_POS.get(img, "center"), d, P) for cid, k, t, l, img, d in C.EQUIP)
     flow = "\n".join(card_text("flow", i + 1, cid, k, t, l, d) for i, (cid, k, t, l, g, d) in enumerate(C.FLOW))
     vids = "\n".join(card_photo("care", vid, k, t, l, None, "center",
                       f'<div class="video"><iframe data-src="https://www.youtube-nocookie.com/embed/{vid}?rel=0" title="{t}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>{steps}',
@@ -85,7 +87,7 @@ def page(C, lang):
         "@context": "https://schema.org", "@type": "Dentist",
         "name": "かとうかずこデンタルオフィス" if not en else "Kato Kazuko Dental Office",
         "alternateName": "Kato Kazuko Dental Office" if not en else "かとうかずこデンタルオフィス",
-        "url": url, "telephone": "+81-3-3502-5952", "image": BASE_URL + "assets/img/hero.jpg",
+        "url": url, "telephone": "+81-3-3502-5952", "image": BASE_URL + "assets/img/hero-waiting.jpg",
         "address": {"@type": "PostalAddress", "postalCode": "105-0004", "addressRegion": "東京都", "addressLocality": "港区",
                     "streetAddress": "新橋1-18-19 大塚ビル2F", "addressCountry": "JP"},
         "geo": {"@type": "GeoCoordinates", "latitude": 35.66832, "longitude": 139.75630},
@@ -112,7 +114,7 @@ def page(C, lang):
 <meta property="og:title" content="{M["title"]}">
 <meta property="og:description" content="{M["desc"]}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE_URL}assets/img/hero.jpg">
+<meta property="og:image" content="{BASE_URL}assets/img/hero-waiting.jpg">
 <meta property="og:locale" content="{"en_US" if en else "ja_JP"}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f5f0e8">
@@ -120,7 +122,7 @@ def page(C, lang):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="{P}assets/img/hero.jpg">
+<link rel="preload" as="image" href="{P}assets/img/hero-waiting.jpg">
 <link rel="stylesheet" href="{P}assets/css/style.css?v={css_v}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
@@ -139,7 +141,7 @@ def page(C, lang):
 <div class="proposal-bar">{M["proposal"]}</div>
 
 <section class="hero" aria-label="{A["name"]}">
-  <div class="hero-media"><img src="{P}assets/img/hero.jpg" alt="{C.HERO["cap"]}" fetchpriority="high"></div>
+  <div class="hero-media"><img src="{P}assets/img/hero-waiting.jpg" alt="{C.HERO["cap"]}" fetchpriority="high"></div>
   <div class="hero-text"><div class="wrap">
     <h1>{C.HERO["h1"]}</h1>
     <p class="hero-sub">{C.HERO["sub"]}</p>

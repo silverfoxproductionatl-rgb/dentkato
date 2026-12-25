@@ -148,7 +148,7 @@ TREAT = [
 ]
 
 ABOUT = [
- ("rinen", "Philosophy", "Our philosophy", "Drill as little as possible and keep your own teeth. That is the idea we most want you to know.", "blood-test.jpg", "center",
+ ("rinen", "Philosophy", "Our philosophy", "Drill as little as possible and keep your own teeth. That is the idea we most want you to know.", "philosophy.jpg", "30%",
   """<p>Dental technology advances every day, yet nothing artificial has ever surpassed a natural tooth. We take that simple truth very seriously, every day.</p>
 <p>Caring for your teeth means body and mind working together in good health, and it helps you face life with confidence. Healthy, functional, beautiful teeth make your life shine. And if you start early, it does not have to cost much.</p>
 <p>We value communication and trust. We want to be more than a provider of care; we want to walk alongside you.</p>
@@ -162,7 +162,7 @@ ABOUT = [
 <p>Cavities, gum disease and hidden lifestyle diseases are all results of how we live. Only visiting when it hurts, stopping once the pain is gone, believing gums fully recover after treatment: she invites you to rethink these assumptions, and acts as an advisor on how to build a healthy mouth and body.</p>
 <h4>Background</h4>
 <ul><li>Graduated from Tsurumi University School of Dental Medicine</li><li>Oral surgery and anesthesiology, Tokyo Medical and Dental University</li><li>Oral surgery and pediatric dentistry, Showa University School of Dentistry; opened her office in 1994</li><li>Member, Japan Academy of Gnathology and Occlusion; Bio Balanced Occlusion study group</li></ul>"""),
- ("whole", "Whole body", "Treating the whole person", "Do you want a quick fix for one tooth, or health that starts from your mouth? We begin by looking at you.", "ct.jpg", "center",
+ ("whole", "Whole body", "Treating the whole person", "Do you want a quick fix for one tooth, or health that starts from your mouth? We begin by looking at you.", "treatment-room.jpg", "35%",
   """<p>When we meet, we first take a good look at your face. Then we ask whether you want to fix one problem and be done, or look at your whole mouth and build health for your whole body. This matters a lot.</p>
 <p>Our office pursues real health, including nutrition, diet and body balance. We work to help your face look better and better. Treatment should be enjoyable for both of us, and the results are often better than expected.</p>
 <h4>For example</h4>
@@ -171,11 +171,11 @@ ABOUT = [
 ]
 
 EQUIP = [
- ("ct", "CT", "CT imaging", "Shows the shape of the jaw joints, how narrow the airway is, and how the teeth relate to the skull.", "ct.jpg",
+ ("ct", "CT", "CT imaging", "Shows the shape of the jaw joints, how narrow the airway is, and how the teeth relate to the skull.", "ct-axeos.jpg",
   "<p>CT scanners are standard in medicine; in dentistry the focus is the head. CT shows the shape of the jaw joints, the airway, and how the teeth line up with the skull, and we use it in bite treatment and to check bone levels in gum treatment.</p><p>Together, CT, the scanner and the microscope give us far more precise information, more accurate treatment and clearer explanations.</p>"),
- ("scanner", "Scanner", "Intraoral scanner", "Scans the shape of your teeth instead of taking messy impressions.", "scanner.jpg",
+ ("scanner", "Scanner", "Intraoral scanner", "Scans the shape of your teeth instead of taking messy impressions.", "scanner-primescan.jpg",
   "<p>Instead of impression paste, the scanner captures the shape of your teeth digitally. We use it for bite analysis and to create data for clear aligners. Sending scans instead of physical impressions has also helped lower the cost of aligner treatment.</p>"),
- ("micro", "Microscope", "NextVision digital microscope", "A digital magnifier that works like a microscope.", "microscope.jpg",
+ ("micro", "Microscope", "NextVision digital microscope", "A digital magnifier that works like a microscope.", "nextvision.jpg",
   "<p>NextVision is a digital microscope that magnifies like a traditional microscope. We can view the magnified image together on a monitor, so you see with your own eyes what is happening in your mouth.</p>"),
 ]
 
