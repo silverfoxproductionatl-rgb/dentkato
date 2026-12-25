@@ -91,7 +91,7 @@ def page(C, lang):
         "@context": "https://schema.org", "@type": "Dentist",
         "name": "かとうかずこデンタルオフィス" if not en else "Kato Kazuko Dental Office",
         "alternateName": "Kato Kazuko Dental Office" if not en else "かとうかずこデンタルオフィス",
-        "url": url, "telephone": "+81-3-3502-5952", "image": BASE_URL + "assets/img/hero-waiting.jpg",
+        "url": url, "telephone": "+81-3-3502-5952", "image": BASE_URL + "assets/img/hero-waiting-2.jpg",
         "address": {"@type": "PostalAddress", "postalCode": "105-0004", "addressRegion": "東京都", "addressLocality": "港区",
                     "streetAddress": "新橋1-18-19 大塚ビル2F", "addressCountry": "JP"},
         "geo": {"@type": "GeoCoordinates", "latitude": 35.66832, "longitude": 139.75630},
@@ -118,7 +118,7 @@ def page(C, lang):
 <meta property="og:title" content="{M["title"]}">
 <meta property="og:description" content="{M["desc"]}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE_URL}assets/img/hero-waiting.jpg">
+<meta property="og:image" content="{BASE_URL}assets/img/hero-waiting-2.jpg">
 <meta property="og:locale" content="{"en_US" if en else "ja_JP"}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f5f0e8">
@@ -126,7 +126,7 @@ def page(C, lang):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="{P}assets/img/hero-waiting.jpg">
+<link rel="preload" as="image" href="{P}assets/img/hero-waiting-2.jpg">
 <link rel="stylesheet" href="{P}assets/css/style.css?v={css_v}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
@@ -145,7 +145,7 @@ def page(C, lang):
 <div class="proposal-bar">{M["proposal"]}</div>
 
 <section class="hero" aria-label="{A["name"]}">
-  <div class="hero-media"><img src="{P}assets/img/hero-waiting.jpg" alt="{C.HERO["cap"]}" fetchpriority="high"></div>
+  <div class="hero-media"><img src="{P}assets/img/hero-waiting-2.jpg" alt="{C.HERO["cap"]}" fetchpriority="high"></div>
   <div class="hero-text"><div class="wrap">
     <h1>{C.HERO["h1"]}</h1>
     <p class="hero-sub">{C.HERO["sub"]}</p>
