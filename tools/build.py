@@ -154,7 +154,8 @@ def page(C, lang):
   </div></div>
 </section>
 
-<section class="section alt" id="treatment">
+<section class="section alt bg-photo" id="treatment">
+  <div class="bg-layer" style="background-image:url(\'{P}assets/img/bg-treatment-room.jpg\')" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head"><h2>{S["treat_h"]}</h2><p class="sec-lead">{S["treat_lead"]}</p></div>
     <div class="grid grid-5">{treat}</div>
@@ -170,7 +171,8 @@ def page(C, lang):
   </div>
 </section>
 
-<section class="section alt" id="consult">
+<section class="section alt bg-photo" id="consult">
+  <div class="bg-layer" style="background-image:url(\'{P}assets/img/bg-consult.jpg\')" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head"><h2>{S["consult_h"]}</h2><p class="sec-lead">{S["consult_lead"]}</p></div>
     <div class="consult">{consult}</div>
