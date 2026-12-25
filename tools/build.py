@@ -142,7 +142,7 @@ def page(C, lang):
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="{P}assets/img/hero-waiting-2.jpg">
 <link rel="stylesheet" href="{P}assets/css/style.css?v={css_v}">
-<script>try{{if(sessionStorage.getItem("dk-intro")||location.hash)document.documentElement.classList.add("intro-skip")}}catch(e){{}}</script>
+<script>if(location.hash)document.documentElement.classList.add("intro-skip")</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -183,7 +183,7 @@ def page(C, lang):
 <section class="section alt bg-photo" id="treatment">
   <div class="bg-layer" style="background-image:url(\'{P}assets/img/bg-treatment-room.jpg\')" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="sec-head"><h2>{S["treat_h"]}</h2><p class="sec-lead">{S["treat_lead"]}</p></div>
+    <div class="sec-head"><h2>{S["treat_h"]}</h2><p class="sec-lead">{S["treat_lead"]}</p><p class="card-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 15a1.6 1.6 0 0 1 2.6-1.8L9 15"/></svg>{"Tap a card to open it, then swipe left or right to see the others." if en else "カードをタップすると開きます。開いたら左右にスワイプして、ほかの項目もご覧いただけます。"}</p></div>
     <div class="grid grid-5">{treat}</div>
   </div>
 </section>
