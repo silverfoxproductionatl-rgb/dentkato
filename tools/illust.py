@@ -163,6 +163,54 @@ ART["brushing"] = ("歯磨きのポイント", blob(200, 150, 124, 106, SOFT) + 
     f'<rect x="274" y="92" width="30" height="36" rx="6" fill="{SAGE_SOFT}" stroke="{LINE}" stroke-width="2.2"/>'
     f'<path d="M281,92 v-13 M289,92 v-15 M297,92 v-13" stroke="{LINE}" stroke-width="2.2"/></g>')
 
+# ---- treatment flow (drawings instead of step numbers)
+# first visit: two people talking over a cup of coffee
+ART["flow-first"] = ("初診・カウンセリング", blob(200, 150, 130, 104, SOFT) +
+    f'<path d="M96,92 C96,74 110,66 128,66 L196,66 C214,66 226,76 226,92 L226,118 C226,134 214,142 196,142 L150,142 L124,164 L130,142 C108,142 96,134 96,118 Z" fill="{CREAM}" stroke="{LINE}" stroke-width="2.4"/>'
+    f'<path d="M122,92 H200 M122,112 H178" stroke="{LINE}" stroke-width="2"/>'
+    f'<path d="M206,150 C206,136 216,128 232,128 L282,128 C298,128 308,136 308,150 L308,170 C308,184 298,192 282,192 L276,192 L282,212 L256,192 L232,192 C216,192 206,184 206,170 Z" fill="{SAGE_SOFT}" stroke="{LINE}" stroke-width="2.4"/>'
+    f'<path d="M230,152 H286 M230,170 H266" stroke="{LINE}" stroke-width="2"/>'
+    f'<path d="M108,204 H164 L158,244 C157,250 152,254 146,254 L126,254 C120,254 115,250 114,244 Z" fill="{CREAM}" stroke="{LINE}" stroke-width="2.4"/>'
+    f'<path d="M164,212 C182,212 182,238 160,236" stroke="{LINE}" stroke-width="2.4"/>'
+    f'<path d="M126,194 C122,186 132,184 128,176 M146,194 C142,186 152,184 148,176" stroke="{SAGE}" stroke-width="2"/>')
+
+# gum care: tooth in the gum, toothbrush and hand mirror
+ART["flow-perio"] = ("歯周病治療の流れ", blob(200, 152, 128, 106, SAGE_SOFT) + tooth(150, 138, .8) +
+    f'<path d="M92,166 C112,148 130,180 150,164 C170,180 188,148 208,166 L208,206 C208,218 200,224 190,224 L110,224 C100,224 92,218 92,206 Z" fill="{SOFT}" stroke="{LINE}" stroke-width="2.4"/>'
+    f'<g transform="rotate(-32 278 150)"><rect x="268" y="92" width="20" height="150" rx="10" fill="{CREAM}" stroke="{LINE}" stroke-width="2.4"/>'
+    f'<rect x="264" y="60" width="28" height="42" rx="6" fill="{CREAM}" stroke="{LINE}" stroke-width="2.2"/>'
+    f'<path d="M270,60 v-13 M278,60 v-15 M286,60 v-13" stroke="{LINE}" stroke-width="2.2"/></g>'
+    f'<path d="M232,236 q10,-12 20,0 M262,244 q10,-12 20,0" stroke="{SAGE}" stroke-width="2"/>')
+
+# bite: chart on a clipboard with upper and lower teeth, and a clock for the long talk
+ART["flow-occ"] = ("咬み合わせ治療の流れ", blob(200, 150, 130, 106, SOFT) +
+    f'<rect x="104" y="66" width="130" height="176" rx="10" fill="{CREAM}" stroke="{LINE}" stroke-width="2.4"/>'
+    f'<rect x="144" y="54" width="50" height="22" rx="8" fill="{SOFT}" stroke="{LINE}" stroke-width="2.2"/>'
+    + tooth(169, 122, .36, 180, sw=2) + tooth(169, 166, .36, sw=2) +
+    f'<path d="M124,144 H214" stroke="{LINE}" stroke-width="1.6" stroke-dasharray="2 6"/>'
+    f'<path d="M126,206 H212 M126,222 H186" stroke="{LINE}" stroke-width="2"/>'
+    f'<circle cx="282" cy="176" r="40" fill="{CREAM}" stroke="{LINE}" stroke-width="2.4"/>'
+    f'<path d="M282,150 V176 L300,188" stroke="{LINE}" stroke-width="2.6"/>'
+    f'<path d="M282,142 v4 M282,206 v4 M248,176 h4 M312,176 h4" stroke="{LINE}" stroke-width="2"/>')
+
+# denture: the arch with a hand mirror
+ART["flow-denture"] = ("入れ歯治療の流れ", blob(200, 150, 132, 104, SAGE_SOFT) +
+    f'<g transform="translate(-52,6) scale(.82)">{arch()}</g>'
+    f'<circle cx="296" cy="122" r="44" fill="{CREAM}" stroke="{LINE}" stroke-width="2.4"/>'
+    f'<path d="M272,104 C280,94 294,90 306,94" stroke="{LINE}" stroke-width="2"/>'
+    f'<path d="M296,166 L296,236" stroke="{LINE}" stroke-width="9"/><path d="M296,166 L296,236" stroke="{CREAM}" stroke-width="4"/>'
+    f'<path d="M278,132 q18,16 36,0" stroke="{LINE}" stroke-width="2.4"/>')
+
+# check ups: calendar with a tooth and a tick
+ART["flow-maintenance"] = ("定期健診・メインテナンス", blob(200, 152, 128, 106, SOFT) +
+    f'<rect x="108" y="78" width="184" height="162" rx="12" fill="{CREAM}" stroke="{LINE}" stroke-width="2.4"/>'
+    f'<path d="M108,116 H292" stroke="{LINE}" stroke-width="2.4"/>'
+    f'<path d="M150,64 V94 M250,64 V94" stroke="{LINE}" stroke-width="5"/>'
+    + tooth(168, 180, .5, sw=2.2) +
+    f'<path d="M222,178 L242,198 L276,150" stroke="{SAGE}" stroke-width="6"/>'
+    f'<path d="M132,222 h18 M160,222 h18 M188,222 h18" stroke="{LINE}" stroke-width="2" stroke-dasharray="1 5"/>')
+
+
 for key, (title, body) in ART.items():
     (OUT / f"{key}.svg").write_text(svg(body, title), encoding="utf-8")
 print("wrote", len(ART), "illustrations to", OUT)

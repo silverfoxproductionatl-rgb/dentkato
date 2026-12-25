@@ -429,7 +429,7 @@ def build_all():
                 related("当院の考え方", policy)), [])
 
     # ---- flow, price, access, care, recruit (same wording as the top page cards)
-    flow = "".join(f'<section class="step"><span class="step-n">{i + 1:02d}</span><h2>{t}</h2><p class="lead">{l}</p>{fix_card_html(d)}</section>'
+    flow = "".join(f'<section class="step"><img class="step-art" src="@@ROOT@@assets/img/illust/{B.FLOW_ART[cid]}.svg?v={B.ver("assets/img/illust/" + B.FLOW_ART[cid] + ".svg")}" alt="" width="200" height="150"><h2>{t}</h2><p class="lead">{l}</p>{fix_card_html(d)}</section>'
                    for i, (cid, k, t, l, g, d) in enumerate(C.FLOW))
     add("flow/", C.SEC["flow_h"], plain(C.SEC["flow_lead"]), article(f'<p class="lead">{C.SEC["flow_lead"]}</p>{flow}'), [])
 

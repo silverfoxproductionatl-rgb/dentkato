@@ -502,3 +502,5 @@ table.data th small{display:block;color:var(--ink-3);font-size:12px;white-space:
 .hero-recruit b{font-family:var(--mincho);font-weight:600;font-size:15.5px;letter-spacing:.06em}
 .hero-recruit small{font-size:12px;color:var(--accent-deep)}
 @media (max-width:560px){.hero-recruit{top:12px;right:12px;gap:9px;padding:5px 14px 5px 5px}.hero-recruit img{width:42px;height:42px}.hero-recruit b{font-size:13.5px}.hero-recruit small{font-size:11px}}
+
+.step-art{width:150px;height:auto;margin:0 0 6px -8px}

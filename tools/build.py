@@ -61,6 +61,9 @@ MORE = {  # card id -> individual page (Japanese pages only)
 }
 
 
+FLOW_ART = {"first": "flow-first", "flow-perio": "flow-perio", "flow-occ": "flow-occ", "flow-denture": "flow-denture", "maintenance": "flow-maintenance"}
+
+
 def more(cid, en):
     if en or cid not in MORE:
         return ""
@@ -86,7 +89,8 @@ def page(C, lang):
     treat = "\n".join(card_photo("treatment", cid, k, t, l, img, "center", d + more(cid, en), P) for cid, k, t, l, g, d, img in C.TREAT)
     about = "\n".join(card_photo("about", cid, k, t, l, img, pos, d + more(cid, en), P) for cid, k, t, l, img, pos, d in C.ABOUT)
     equip = "\n".join(card_photo("equipment", cid, k, t, l, img, IMG_POS.get(img, "center"), d + more(cid, en), P) for cid, k, t, l, img, d in C.EQUIP)
-    flow = "\n".join(card_text("flow", i + 1, cid, k, t, l, d + more(cid, en)) for i, (cid, k, t, l, g, d) in enumerate(C.FLOW))
+    flow = "\n".join(card_photo("flow", cid, k, t, l, None, "center", d + more(cid, en), P,
+                                src=f"{P}assets/img/illust/{FLOW_ART[cid]}.svg") for cid, k, t, l, g, d in C.FLOW)
     vids = "\n".join(card_photo("care", vid, k, t, l, None, "center",
                       f'<div class="video"><iframe data-src="https://www.youtube-nocookie.com/embed/{vid}?rel=0" title="{t}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>{steps}',
                       P, src=f"{P}assets/img/illust/{k.lower()}.svg") for vid, k, t, l, steps in C.VIDEOS)
