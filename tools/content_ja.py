@@ -10,7 +10,7 @@ META = dict(
 )
 
 NAV = [("#treatment", "診療内容"), ("#about", "当院について"), ("#flow", "治療の流れ"), ("#price", "料金"), ("#access", "診療時間・アクセス"), ("#recruit", "求人")]
-DRAWER = NAV + [("#care", "歯の磨き方"), ("#reserve", "予約・お問い合わせ")]
+DRAWER = NAV + [("#care", "歯の磨き方")]
 
 HERO = dict(
     h1='<span class="nw">自分の歯を、</span><br><span class="nw">できるだけ<em>削らない</em>、</span><br><span class="nw"><em>抜かない</em>。</span>',

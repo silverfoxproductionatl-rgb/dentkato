@@ -83,7 +83,7 @@ TREAT_RELATED = {
 OLD_TO_NEW = {
     "index.html": "", "index.htm": "", "site_map.htm": "sitemap/", "link.html": "sitemap/",
     "jikan.htm": "access/", "stuff.htm": "about/incho/",
-    "shinryo_annai.html": "shinryo/", "yoyaku.html": "#reserve", "rinen.html": "about/rinen/",
+    "shinryo_annai.html": "shinryo/", "yoyaku.html": "", "rinen.html": "about/rinen/",
     "incho.html": "about/incho/", "Three_digital_machines/three.html": "setsubi/",
     "price.html": "price/", "kamiawase_shishubyo.html": "shinryo/occlusion/",
     "zenntai_wo_miru.html": "about/zentai/", "hamigaki.html": "care/", "kyujin.html": "recruit/",

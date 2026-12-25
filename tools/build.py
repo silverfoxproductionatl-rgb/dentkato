@@ -259,25 +259,14 @@ def page(C, lang):
   </div>
 </section>
 
-<section class="section alt" id="reserve">
-  <div class="wrap">
-    <div class="sec-head"><h2>{S["reserve_h"]}</h2></div>
-    <div class="reserve-grid">
-      <a class="reserve-card main" href="{tel_href}"><span class="r-icon">{TEL_SVG}</span><span class="r-body"><b>{R["tel_t"]}</b><span class="tel">{tel_txt}</span><span class="short">{R["tel_s"]}</span><span class="long">{R["tel_p"]}</span></span><span class="r-go" aria-hidden="true">›</span></a>
-      <a class="reserve-card" href="https://airrsv.net/dentkatorsv/calendar" target="_blank" rel="noopener"><span class="r-icon">{CAL_SVG}</span><span class="r-body"><b>{R["web_t"]}</b><span class="short">{R["web_s"]}</span><span class="long">{R["web_p"]}</span><span class="r-btn">{R["web_btn"]}</span></span><span class="r-go" aria-hidden="true">›</span></a>
-      <a class="reserve-card" href="mailto:k-kato@k5.dion.ne.jp"><span class="r-icon">{MAIL_SVG}</span><span class="r-body"><b>{R["mail_t"]}</b><span class="short">{R["mail_s"]}</span><span class="long">{R["mail_p"]}</span><span class="long fine">{R["form_note"]}</span><span class="r-btn">{R["mail_btn"]}</span></span><span class="r-go" aria-hidden="true">›</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="care">
+<section class="section alt" id="care">
   <div class="wrap">
     <div class="sec-head"><h2>{S["care_h"]}</h2><p class="sec-lead">{S["care_lead"]}</p></div>
     <div class="grid grid-3 small">{vids}</div>
   </div>
 </section>
 
-<section class="section alt compact" id="recruit">
+<section class="section compact" id="recruit">
   <div class="wrap">
     <div class="sec-head"><h2>{S["recruit_h"]}</h2></div>
     <div class="recruit-row">{recruit}</div>
