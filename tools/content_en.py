@@ -258,7 +258,7 @@ RESERVE = dict(
     form_note="The existing site's mail form (postmail) is not connected in this preview, so this links directly to the office email.",
 )
 
-NEWS = [("2024-10-11", "We are gradually updating our website."), ("2021-04-08", "In March we introduced an intraoral scanner, the NextVision digital microscope and CT head imaging."),
+NEWS = [("2026-12-25", "We are renewing our website."), ("2021-04-08", "In March we introduced an intraoral scanner, the NextVision digital microscope and CT head imaging."),
         ("2021-03-17", "We are hiring dental hygienists and dental assistants."), ("2016-04-18", "We started clear aligner treatment with Star Align."),
         ("2016-02-01", "Actress Kazuko Kato, who shares the director's name, stopped by our office on the NTV program Burari Tochu Gesha no Tabi aired on January 30. We had a lot of fun talking about our shared name."),
         ("2015-09-09", "We introduced Super Lizer infrared therapy."), ("2014-07-09", "We started a staff blog, including relaxed topics that have nothing to do with teeth.")]
