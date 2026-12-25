@@ -473,3 +473,9 @@ table.data th small{display:block;color:var(--ink-3);font-size:12px;white-space:
 .access-photos.wide figcaption{font-size:13.5px;margin-top:8px}
 .access-photos.wide figcaption span{width:20px;height:20px;font-size:12px}
 @media (max-width:620px){.access-photos.wide,.prose .access-photos{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+/* video mark on cards that hold a video */
+.card-media{position:relative}
+.badge-video{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:4px;background:var(--accent);color:#fff;font-size:11.5px;letter-spacing:.06em;line-height:1;padding:5px 9px 5px 6px;border-radius:999px;box-shadow:0 1px 4px rgba(40,30,20,.18)}
+.badge-video svg{width:12px;height:12px}
+@media (max-width:560px){.grid-3.small .badge-video{left:5px;top:5px;font-size:10.5px;padding:4px 7px 4px 5px;letter-spacing:.02em}}

@@ -26,6 +26,14 @@ CAL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 MAIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'
 
 
+PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
+VIDEO_BADGE = {"ja": f'<span class="badge-video">{PLAY}動画あり</span>', "en": f'<span class="badge-video">{PLAY}Video</span>'}
+
+
+def lang_of(P):
+    return "en" if P else "ja"
+
+
 def card_text(group, i, cid, kicker, title, lead, detail):
     return f"""<article class="card text reveal" data-group="{group}" id="c-{cid}">
   <div class="card-body"><div class="num">{i:02d}</div><h3 class="card-title">{title}</h3><p class="card-lead">{lead}</p></div>
@@ -37,7 +45,7 @@ def card_photo(group, cid, kicker, title, lead, img, pos, detail, P, src=None):
     src = src or f"{P}assets/img/{img}"
     il = src.endswith(".svg")
     return f"""<article class="card reveal" data-group="{group}" id="c-{cid}" data-img="{src}" data-alt="{title}" data-pos="{MODAL_POS.get(img, "center " + str(pos))}"{' data-fit="contain"' if il else ''}>
-  <div class="card-media{' illust' if il else ''}"><img src="{src}" alt="{title}" loading="lazy" style="object-position:center {pos}"></div>
+  <div class="card-media{' illust' if il else ''}"><img src="{src}" alt="{title}" loading="lazy" style="object-position:center {pos}">{VIDEO_BADGE[lang_of(P)] if "youtube" in detail else ""}</div>
   <div class="card-body"><h3 class="card-title">{title}</h3><p class="card-lead">{lead}</p></div>
   <div class="card-detail">{detail}</div>
 </article>"""
