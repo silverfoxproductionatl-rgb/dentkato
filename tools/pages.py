@@ -355,6 +355,7 @@ EQUIP_EXTRA = {
 }
 
 ABOUT_EXTRA = {
+    "incho": '<figure class="photo-full"><img src="@@ROOT@@assets/img/director-treating.jpg" alt="診療の様子" loading="lazy" width="1600" height="1066"><figcaption>診療の様子</figcaption></figure>',
     "whole": '<figure class="photo-full"><img src="@@ROOT@@assets/img/treatment-room-wide.jpg" alt="診療室" loading="lazy" width="1600" height="1066"><figcaption>診療室</figcaption></figure>',
 }
 
