@@ -49,3 +49,7 @@ CSS/JSのURLには内容ハッシュ `?v=` が付くため、更新後も古い�
 - Pages carried over from the old site use `data/legacy-pages.json` (the clinic's own text from dentkato.com, cleaned only) and photos in `assets/img/legacy/`. URL list and names are in `GUIDE` / `TITLE_FIX` in `tools/pages.py`.
 - デンタルインフォメーション (info41 to info144) is not carried over; old links point to the top page.
 - `data/redirects.tsv`: old dentkato.com URL to new URL, for 301 redirects at launch.
+
+## Current scope (2026-12-25)
+- Published: Japanese top page + 19 individual pages (about 3, treatments 10, equipment 3, flow, price, access) = 20 pages.
+- Not published: English top page (`tools/content_en.py` kept), and the pages carried over from the old site. To build those again set `FULL = True` in `tools/pages.py`.

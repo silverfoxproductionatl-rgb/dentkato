@@ -11,6 +11,9 @@ import build as B
 ROOT = B.ROOT
 BASE = B.BASE_URL
 C = B.load("content_ja")
+# False: only the 20 page set (top page + 19 pages). True: also the pages carried over from the old site.
+FULL = False
+KEEP = None
 LEG = json.loads((ROOT / "data/legacy-pages.json").read_text(encoding="utf-8"))
 
 # ---------------------------------------------------------------- site map of new URLs
@@ -251,7 +254,8 @@ def shell(path, title, desc, body, crumbs, og_img="assets/img/hero-waiting-2.jpg
     css_v, js_v = B.ver("assets/css/style.css"), B.ver("assets/js/site.js")
     nav = "".join(f'<a class="nav-link" href="{P}{h}">{t}</a>' for h, t in C.NAV)
     drawer = "".join(f'<li><a href="{P}{h}">{t}</a></li>' for h, t in C.DRAWER)
-    drawer += f'<li><a href="{P}sitemap/">サイトマップ</a></li>'
+    if FULL:
+        drawer += f'<li><a href="{P}sitemap/">サイトマップ</a></li>'
     cr = [("ホーム", "")] + crumbs
     crumb_html = "".join(
         (f'<li><a href="{P}{u}">{esc(t)}</a></li>' if i < len(cr) - 1 else f'<li aria-current="page">{esc(t)}</li>')
@@ -315,7 +319,7 @@ def shell(path, title, desc, body, crumbs, og_img="assets/img/hero-waiting-2.jpg
   <div class="wrap">
     <div class="foot-grid">
       <div><span class="ft">{A["name"]}</span><p>{A["zip"]} {A["addr"]}<br>TEL/FAX <a href="tel:0335025952">03-3502-5952</a><br><a href="mailto:k-kato@k5.dion.ne.jp">k-kato@k5.dion.ne.jp</a></p></div>
-      <div><span class="ft">{F["menu_t"]}</span><ul>{foot_menu}<li><a href="{P}sitemap/">サイトマップ</a></li></ul></div>
+      <div><span class="ft">{F["menu_t"]}</span><ul>{foot_menu}{f'<li><a href="{P}sitemap/">サイトマップ</a></li>' if FULL else ""}</ul></div>
       <div><span class="ft">{C.SEC["links_h"]}</span><ul>{links}</ul></div>
     </div>
     <div class="foot-bottom"><span>{F["copy"]}</span><span class="credit">Website designed by <a href="https://silverfoxpro.com/jap/" target="_blank" rel="noopener"><b>Silver Fox Production ATL, Inc.</b></a></span></div>
@@ -382,11 +386,11 @@ def build_all():
     for cid, k, t, lead, g, d, img in C.TREAT:
         treat_items.append((TREAT_URL[cid], t, lead))
     for cid, k, t, lead, g, d, img in C.TREAT:
-        rel_items = [(GUIDE[f][0], legacy_title(f), "") for f in TREAT_RELATED.get(cid, []) if f in LEG]
+        rel_items = [(GUIDE[f][0], legacy_title(f), "") for f in TREAT_RELATED.get(cid, []) if f in LEG] if FULL else []
         others = [x for x in treat_items if x[0] != TREAT_URL[cid]]
         body = article(f'<p class="lead">{lead}</p>{fix_card_html(d)}',
                        related("あわせて読みたい", rel_items) + related("ほかの診療内容", others))
-        add(TREAT_URL[cid], t, plain(lead), body, [("診療内容", "shinryo/")])
+        add(TREAT_URL[cid], t, plain(lead), body, [("診療内容", "shinryo/" if FULL else "#treatment")])
     guide_care = [(u, legacy_title(f), "") for f, (u, c) in GUIDE.items() if c == "care"]
     add("shinryo/", "診療内容", C.SEC["treat_lead"] if "treat_lead" in C.SEC else "かとうかずこデンタルオフィスの診療内容",
         article(f'<p class="lead">{C.SEC["treat_lead"]}</p>' + link_list(treat_items, "link-list cards"),
@@ -395,17 +399,17 @@ def build_all():
     # ---- about + equipment
     about_items = [(ABOUT_URL[cid], t, l) for cid, k, t, l, img, pos, d in C.ABOUT]
     equip_items = [(EQUIP_URL[cid], t, l) for cid, k, t, l, img, d in C.EQUIP]
-    policy = [(u, legacy_title(f), "") for f, (u, c) in GUIDE.items() if c == "policy"]
+    policy = [(u, legacy_title(f), "") for f, (u, c) in GUIDE.items() if c == "policy"] if FULL else []
     for cid, k, t, l, img, pos, d in C.ABOUT:
         fig = f'<figure class="sub-hero"><img src="@@ROOT@@assets/img/{img}" alt="{esc(t)}" style="object-position:{B.MODAL_POS.get(img, "center " + str(pos))}"></figure>'
         body = article(fig + f'<p class="lead">{l}</p>{fix_card_html(d)}',
                        related("当院について", [x for x in about_items if x[0] != ABOUT_URL[cid]] + policy))
-        add(ABOUT_URL[cid], t, plain(l), body, [("当院について", "about/")])
+        add(ABOUT_URL[cid], t, plain(l), body, [("当院について", "about/" if FULL else "#about")])
     for cid, k, t, l, img, d in C.EQUIP:
         fig = f'<figure class="sub-hero"><img src="@@ROOT@@assets/img/{img}" alt="{esc(t)}" style="object-position:center {B.IMG_POS.get(img, "center")}"></figure>'
         body = article(fig + f'<p class="lead">{l}</p>{fix_card_html(d)}',
                        related("ほかの設備", [x for x in equip_items if x[0] != EQUIP_URL[cid]]))
-        add(EQUIP_URL[cid], t, plain(l), body, [("当院について", "about/"), (C.SEC["equip_h"], "setsubi/")])
+        add(EQUIP_URL[cid], t, plain(l), body, [("当院について", "about/"), (C.SEC["equip_h"], "setsubi/")] if FULL else [("当院について", "#about")])
     add("setsubi/", C.SEC["equip_h"], plain(C.SEC["equip_lead"]),
         article(f'<p class="lead">{C.SEC["equip_lead"]}</p>' + link_list(equip_items, "link-list cards")),
         [("当院について", "about/")])
@@ -426,7 +430,7 @@ def build_all():
              f'<h3>{PR["note1_t"]}</h3>' + "".join(f"<p>{p}</p>" for p in PR["note1"]) +
              f'<h3>{PR["note2_t"]}</h3>' + "".join(f"<p>{p}</p>" for p in PR["note2"]) + f'<p>{PR["nta"]}</p>')
     add("price/", C.SEC["price_h"], "かとうかずこデンタルオフィスの保険診療・自費診療の料金の目安",
-        article(price, related("料金に関するページ", [(GUIDE["kougou-ryokin.htm"][0], legacy_title("kougou-ryokin.htm"), "")])), [])
+        article(price, related("料金に関するページ", [(GUIDE["kougou-ryokin.htm"][0], legacy_title("kougou-ryokin.htm"), "")]) if FULL else ""), [])
 
     A = C.ACCESS
     days_h = "".join(f'<th scope="col">{d}</th>' for d in A["days"])
@@ -499,12 +503,16 @@ def write():
     for d in ["shinryo", "about", "setsubi", "flow", "price", "access", "care", "recruit", "guide", "media", "seminar", "column", "sitemap"]:
         shutil.rmtree(ROOT / d, ignore_errors=True)
     cols = build_all()
+    if not FULL:
+        keep = set(TREAT_URL.values()) | set(ABOUT_URL.values()) | set(EQUIP_URL.values()) | {"flow/", "price/", "access/"}
+        for k in [k for k in PAGES if k not in keep]:
+            del PAGES[k]
     for path, htm in PAGES.items():
         out = ROOT / path / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(htm, encoding="utf-8")
     # sitemap.xml
-    urls = ["", "en/"] + sorted(PAGES)
+    urls = [""] + sorted(PAGES)
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     xml += [f"  <url><loc>{BASE}{u}</loc></url>" for u in urls]
     xml.append("</urlset>")
@@ -512,6 +520,8 @@ def write():
     # old URL -> new URL table for the official launch (301 redirects)
     lines = ["旧URL\t新URL"]
     for old, new in sorted(OLD_TO_NEW.items()):
+        if not (new == "" or new.startswith(("#", "assets/")) or new in PAGES):
+            new = {"care/": "#care", "recruit/": "#recruit", "shinryo/": "#treatment", "setsubi/": "#about"}.get(new, "")
         lines.append(f"https://dentkato.com/{old}\t{BASE}{new}")
     (ROOT / "data/redirects.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"built {len(PAGES)} pages")

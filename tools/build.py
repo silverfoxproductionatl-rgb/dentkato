@@ -48,7 +48,6 @@ MORE = {  # card id -> individual page (Japanese pages only)
     "rinen": "about/rinen/", "incho": "about/incho/", "whole": "about/zentai/",
     "ct": "setsubi/ct/", "scanner": "setsubi/scanner/", "micro": "setsubi/nextvision/",
     "first": "flow/", "flow-perio": "flow/", "flow-occ": "flow/", "flow-denture": "flow/", "maintenance": "flow/",
-    "recruit-card": "recruit/",
 }
 
 
@@ -70,6 +69,7 @@ def page(C, lang):
     lang_sw = (f'<div class="lang" aria-label="Language"><a href="../" hreflang="ja" lang="ja">JP</a><span aria-current="true">EN</span></div>' if en
                else f'<div class="lang" aria-label="言語"><span aria-current="true">JP</span><a href="en/" hreflang="en" lang="en">EN</a></div>')
 
+    lang_sw = ""  # Japanese only
     nav = "".join(f'<a class="nav-link" href="{h}">{t}</a>' for h, t in C.NAV)
     drawer = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in C.DRAWER)
 
@@ -128,9 +128,6 @@ def page(C, lang):
 <!-- Proposal preview: keep out of search results until the official launch -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="ja" href="{BASE_URL}">
-<link rel="alternate" hreflang="en" href="{BASE_URL}en/">
-<link rel="alternate" hreflang="x-default" href="{BASE_URL}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{M["title"]}">
 <meta property="og:description" content="{M["desc"]}">
@@ -271,20 +268,14 @@ def page(C, lang):
     <div class="recruit-row">{recruit}</div>
   </div>
 </section>
-{"" if en else """<section class="section compact" id="more">
-  <div class="wrap">
-    <div class="sec-head"><h2>くわしく知る</h2></div>
-    <nav class="more-links" aria-label="くわしく知る"><a href="guide/">当院の考え方・治療の説明<span>›</span></a><a href="media/">メディア掲載<span>›</span></a><a href="seminar/">メイクアップセミナー<span>›</span></a><a href="sitemap/">サイトマップ<span>›</span></a></nav>
-  </div>
-</section>
-"""}
+
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
       <div><span class="ft">{A["name"]}</span><p>{A["addr"] if en else A["zip"] + " " + A["addr"]}<br>TEL/FAX <a href="{tel_href}">{tel_txt}</a><br><a href="mailto:k-kato@k5.dion.ne.jp">k-kato@k5.dion.ne.jp</a></p></div>
-      <div><span class="ft">{F["menu_t"]}</span><ul>{foot_menu}{"" if en else '<li><a href="sitemap/">サイトマップ</a></li>'}</ul></div>
+      <div><span class="ft">{F["menu_t"]}</span><ul>{foot_menu}</ul></div>
       <div><span class="ft">{S["links_h"]}</span><ul>{links}</ul></div>
     </div>
     <div class="foot-bottom"><span>{F["copy"]}</span><span class="credit">Website designed by <a href="{credit_href}" target="_blank" rel="noopener"><b>Silver Fox Production ATL, Inc.</b></a></span></div>
@@ -299,8 +290,8 @@ def page(C, lang):
 def main():
     ja, en = load("content_ja"), load("content_en")
     (ROOT / "index.html").write_text(page(ja, "ja"), encoding="utf-8")
-    (ROOT / "en" / "index.html").write_text(page(en, "en"), encoding="utf-8")
-    print("built index.html, en/index.html")
+    # English top page is not published (Japanese only); content_en.py is kept for later use
+    print("built index.html")
 
 
 if __name__ == "__main__":
