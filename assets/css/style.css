@@ -486,3 +486,9 @@ table.data th small{display:block;color:var(--ink-3);font-size:12px;white-space:
 .photo-full{margin:1.8em 0 0}
 .photo-full img{width:100%;height:auto;border-radius:6px;margin:0}
 .photo-full figcaption{font-size:13px;color:var(--ink-3);margin-top:6px}
+
+/* softer corners on cards */
+.card{border-radius:16px}
+.sheet{border-radius:18px}
+.reserve-card,.price-table{border-radius:14px}
+@media (max-width:900px){.reserve-grid{border-radius:14px}.reserve-card{border-radius:0}}
