@@ -26,8 +26,7 @@
 
   /* ---------- header height → CSS var (no double offset) ---------- */
   var header = doc.querySelector('.site-header');
-  function setH() { if (header) root.style.setProperty('--header-h', header.offsetHeight + 'px'); }
-  setH(); window.addEventListener('resize', setH);
+  /* header height is fixed in CSS (--header-h); it is not measured here, because a measurement taken before the stylesheet applies can make the header fill the screen */
 
   /* ---------- mobile menu ---------- */
   var menuBtn = doc.querySelector('.menu-btn');
