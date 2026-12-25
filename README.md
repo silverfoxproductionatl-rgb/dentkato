@@ -40,5 +40,5 @@ CSS/JSのURLには内容ハッシュ `?v=` が付くため、更新後も古い�
 - 診療内容・歯磨き方のカードはイラスト（`tools/illust.py` で生成）。実際の写真はカードを開いた本文内のみに表示
 
 ## カバーページ（提案用の表紙）
-- `cover/index.html`：院長先生などに最初に見せる表紙。「サイトを見る」で本体へ。noindex
-- URL: https://silverfoxproductionatl-rgb.github.io/dentkato/cover/
+- 開いたときのカバー（オープニング）は本体の index.html と en/index.html に内蔵。同じブラウザでは1回だけ表示、約2.3秒で上に開く（タップ・スクロールですぐ開く）
+- `cover/` は必ずカバーから見せたいとき用のURL（本体へ転送し、カバーを再表示）: https://silverfoxproductionatl-rgb.github.io/dentkato/cover/

@@ -365,3 +365,24 @@ html[lang=en] .info-list li b{width:104px}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 body.viewer-lock{overflow:hidden}
+
+/* ---------- Opening cover: shows once per session, then slides up ---------- */
+.intro{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,4vw,48px) clamp(22px,5vw,64px) calc(clamp(22px,4vw,44px) + env(safe-area-inset-bottom));background:#1e1714;color:#fff;overflow:hidden;cursor:pointer;transition:transform 1s cubic-bezier(.76,0,.24,1)}
+.intro.open{transform:translateY(-100%)}
+.intro.gone,.intro-skip .intro{display:none}
+.intro-bg{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center 55%;transform:scale(1.06);animation:intro-settle 4s cubic-bezier(.2,.6,.2,1) forwards}
+.intro-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(30,23,20,.35) 0%,rgba(30,23,20,.62) 60%,rgba(30,23,20,.82) 100%)}
+@keyframes intro-settle{to{transform:scale(1)}}
+.intro-top,.intro-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:12px;letter-spacing:.18em;color:rgba(255,255,255,.72)}
+.intro-mark{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;letter-spacing:.04em;color:rgba(255,255,255,.85)}
+.intro-center{text-align:center}
+.intro-rule{width:56px;height:1px;background:rgba(255,255,255,.55);margin:0 auto 28px}
+.intro-name{font-family:var(--mincho);font-weight:600;font-size:clamp(30px,5vw,56px);letter-spacing:.14em;line-height:1.45;margin:0;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.intro-en{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(18px,2.2vw,24px);letter-spacing:.06em;color:rgba(255,255,255,.82);margin:14px 0 0}
+.intro-bottom b{font-weight:500;color:#fff;letter-spacing:.08em}
+.intro-top,.intro-rule,.intro-name,.intro-en,.intro-bottom{opacity:0;transform:translateY(10px);animation:intro-fade 1s cubic-bezier(.2,.6,.2,1) forwards}
+.intro-top{animation-delay:.15s}.intro-rule{animation-delay:.3s}.intro-name{animation-delay:.45s}.intro-en{animation-delay:.75s}.intro-bottom{animation-delay:.9s}
+@keyframes intro-fade{to{opacity:1;transform:none}}
+@media (max-width:560px){.intro-top{font-size:10.5px;letter-spacing:.12em}.intro-name{letter-spacing:.08em}.intro-bottom{flex-direction:column;gap:4px;font-size:10.5px;letter-spacing:.1em;text-align:center}}
+@media (prefers-reduced-motion:reduce){.intro-bg{animation:none;transform:none}.intro-top,.intro-rule,.intro-name,.intro-en,.intro-bottom{animation:none;opacity:1;transform:none}.intro{transition:opacity .4s}.intro.open{transform:none;opacity:0}}
+html.intro-lock,html.intro-lock body{overflow:hidden}

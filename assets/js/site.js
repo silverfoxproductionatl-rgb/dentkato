@@ -8,6 +8,23 @@
   var EN = root.lang === 'en';
   var L = EN ? { close: 'Close', prev: 'Previous', next: 'Next', of: ' / ' } : { close: '閉じる', prev: '前へ', next: '次へ', of: ' / ' };
 
+  /* ---------- opening cover: slides up on its own after a moment, or at once on tap/scroll/key ---------- */
+  var intro = doc.querySelector('.intro');
+  if (intro && !root.classList.contains('intro-skip')) {
+    root.classList.add('intro-lock');
+    var opened = false;
+    var openIntro = function () {
+      if (opened) return; opened = true;
+      try { sessionStorage.setItem('dk-intro', '1'); } catch (e) {}
+      intro.classList.add('open'); root.classList.remove('intro-lock');
+      setTimeout(function () { intro.classList.add('gone'); }, reduce ? 450 : 1050);
+      ['wheel', 'touchmove', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, openIntro); });
+    };
+    setTimeout(openIntro, reduce ? 900 : 2300);
+    intro.addEventListener('click', openIntro);
+    ['wheel', 'touchmove', 'keydown'].forEach(function (ev) { window.addEventListener(ev, openIntro, { passive: true }); });
+  }
+
   /* ---------- header height → CSS var (no double offset) ---------- */
   var header = doc.querySelector('.site-header');
   function setH() { if (header) root.style.setProperty('--header-h', header.offsetHeight + 'px'); }

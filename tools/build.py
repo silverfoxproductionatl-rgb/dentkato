@@ -127,12 +127,19 @@ def page(C, lang):
 <link rel="icon" href="{P}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="{P}assets/img/hero-waiting-2.jpg">
 <link rel="stylesheet" href="{P}assets/css/style.css?v={css_v}">
+<script>try{{if(sessionStorage.getItem("dk-intro")||location.hash)document.documentElement.classList.add("intro-skip")}}catch(e){{}}</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
+<div class="intro" aria-hidden="true">
+  <div class="intro-bg" style="background-image:url('{P}assets/img/hero-waiting-2.jpg')"></div>
+  <div class="intro-top"><span class="intro-mark">Kato Kazuko Dental Office</span><span>SHIMBASHI, TOKYO</span></div>
+  <div class="intro-center"><div class="intro-rule"></div><p class="intro-name">かとうかずこ<br>デンタルオフィス</p><p class="intro-en">Kato Kazuko Dental Office</p></div>
+  <div class="intro-bottom"><span>{"2F Otsuka Bldg., 1-18-19 Shimbashi, Minato City, Tokyo" if en else "新橋の歯科医院　港区新橋1-18-19 大塚ビル2F"}</span><span>Website designed by <b>Silver Fox Production ATL, Inc.</b></span></div>
+</div>
 <a class="skip" href="#main">{M["skip"]}</a>
 <header class="site-header">
   <div class="header-inner">
