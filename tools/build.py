@@ -208,7 +208,10 @@ def page(C, lang):
         <p class="small-note">{A["hours_note"]}</p>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=35.668325%2C139.756305" target="_blank" rel="noopener">{A["gmap"]}</a>
       </div>
-      <iframe class="map" title="{A["name"]} map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1620.6761710564886!2d139.75630492190405!3d35.668325363802644!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bec64680247%3A0xd6830b8a71513794!2z44GL44Go44GG44GL44Ga44GT44OH44Oz44K_44Or44Kq44OV44Kj44K5!5e0!3m2!1s{"en" if en else "ja"}!2sjp!4v1747362956776!5m2!1s{"en" if en else "ja"}!2sjp"></iframe>
+      <div class="access-side">
+        <iframe class="map" title="{A["name"]} map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1620.6761710564886!2d139.75630492190405!3d35.668325363802644!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bec64680247%3A0xd6830b8a71513794!2z44GL44Go44GG44GL44Ga44GT44OH44Oz44K_44Or44Kq44OV44Kj44K5!5e0!3m2!1s{"en" if en else "ja"}!2sjp!4v1747362956776!5m2!1s{"en" if en else "ja"}!2sjp"></iframe>
+        <ol class="access-photos">{"".join(f'<li><figure><img src="{P}assets/img/{f}" alt="{c}" loading="lazy" width="600" height="400"><figcaption><span>{n + 1}</span>{c}</figcaption></figure></li>' for n, (f, c) in enumerate(A["photos"]))}</ol>
+      </div>
     </div>
   </div>
 </section>

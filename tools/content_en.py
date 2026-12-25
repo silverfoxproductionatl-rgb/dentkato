@@ -238,6 +238,7 @@ PRICE = dict(
 )
 
 ACCESS = dict(
+    photos=[("access-station.jpg", "Next to Uchisaiwaicho Sta. Exit A2"), ("access-building.jpg", "2F, Otsuka Building"), ("access-entrance.jpg", "Our entrance on 2F")],
     name="Kato Kazuko Dental Office", zip="105-0004", addr="2F Otsuka Bldg., 1-18-19 Shimbashi, Minato City, Tokyo",
     rows=[("Address", "2F Otsuka Bldg.<br>1-18-19 Shimbashi, Minato City<br>Tokyo 105-0004"), ("Phone / Fax", '<a href="tel:+81335025952">+81 3 3502 5952</a>'), ("Access", "3 min walk from JR Shimbashi Station<br>Right at Exit A2, Uchisaiwaicho Station (Toei Mita Line)"),
           ("Visits", "By appointment (emergencies welcome)<br>Japanese health insurance accepted"), ("Closed", "Saturdays, Sundays and national holidays")],
