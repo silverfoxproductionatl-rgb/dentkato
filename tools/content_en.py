@@ -148,7 +148,7 @@ TREAT = [
 ]
 
 ABOUT = [
- ("rinen", "Philosophy", "Our philosophy", "Drill as little as possible and keep your own teeth. That is the idea we most want you to know.", "philosophy.jpg", "30%",
+ ("rinen", "Philosophy", "Our philosophy", "Drill as little as possible and keep your own teeth. That is the idea we most want you to know.", "philosophy-2.jpg", "30%",
   """<p>Dental technology advances every day, yet nothing artificial has ever surpassed a natural tooth. We take that simple truth very seriously, every day.</p>
 <p>Caring for your teeth means body and mind working together in good health, and it helps you face life with confidence. Healthy, functional, beautiful teeth make your life shine. And if you start early, it does not have to cost much.</p>
 <p>We value communication and trust. We want to be more than a provider of care; we want to walk alongside you.</p>
