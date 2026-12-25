@@ -7,7 +7,7 @@ import math, pathlib
 OUT = pathlib.Path(__file__).resolve().parent.parent / "assets" / "img" / "illust"
 OUT.mkdir(parents=True, exist_ok=True)
 
-LINE = "#8c5446"     # accent
+LINE = "#5e4a42"     # soft pencil brown
 SOFT = "#ead8d0"     # soft rose fill
 CREAM = "#fffaf6"    # tooth fill
 SAGE = "#8a9a7f"
@@ -28,17 +28,38 @@ def tooth(x, y, s=1.0, rot=0, fill=CREAM, sw=2.4):
 
 
 def sparkle(x, y, r, color=GOLD):
-    p = f"M{x},{y - r} Q{x},{y} {x + r},{y} Q{x},{y} {x},{y + r} Q{x},{y} {x - r},{y} Q{x},{y} {x},{y - r} Z"
-    return f'<path d="{p}" fill="{color}"/>'
+    return ""  # no sparkles: they made the drawings look computer made
+
+
+FILTERS = (
+    # two slightly different wobbles: drawing the lines twice gives a hand sketched look
+    '<filter id="h1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="3" result="n"/>'
+    '<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>'
+    '<filter id="h2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" result="n"/>'
+    '<feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="G" yChannelSelector="R"/></filter>'
+    # watercolour wash: uneven edge and uneven tone
+    '<filter id="wash" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7" result="n"/>'
+    '<feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G" result="d"/>'
+    '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="g"/>'
+    '<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.05" result="ga"/>'
+    '<feComposite in="d" in2="ga" operator="in"/><feGaussianBlur stdDeviation="0.6"/></filter>'
+)
 
 
 def svg(body, title):
+    import re
+    washes = "".join(re.findall(r'<ellipse[^>]*data-wash[^>]*/>', body))
+    art = re.sub(r'<ellipse[^>]*data-wash[^>]*/>', "", body)
+    lines = re.sub(r'fill="[^"]*"', 'fill="none"', art)   # second pass: outlines only
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="{title}">'
-            f'<title>{title}</title><g fill="none" stroke-linecap="round" stroke-linejoin="round">{body}</g></svg>\n')
+            f'<title>{title}</title><defs>{FILTERS}</defs>'
+            f'<g filter="url(#wash)" opacity=".78">{washes}</g>'
+            f'<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#h1)">{art}</g>'
+            f'<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#h2)" opacity=".5">{lines}</g></svg>\n')
 
 
 def blob(cx, cy, rx, ry, color):
-    return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{color}"/>'
+    return f'<ellipse data-wash="1" cx="{cx}" cy="{cy}" rx="{rx * .9:.0f}" ry="{ry * .86:.0f}" fill="{color}"/>'
 
 
 ART = {}

@@ -44,6 +44,8 @@ def card_text(group, i, cid, kicker, title, lead, detail):
 def card_photo(group, cid, kicker, title, lead, img, pos, detail, P, src=None):
     src = src or f"{P}assets/img/{img}"
     il = src.endswith(".svg")
+    if il:  # new file version -> new address, so browsers never show an old drawing
+        src += "?v=" + ver(src[len(P):])
     return f"""<article class="card reveal" data-group="{group}" id="c-{cid}" data-img="{src}" data-alt="{title}" data-pos="{MODAL_POS.get(img, "center " + str(pos))}"{' data-fit="contain"' if il else ''}>
   <div class="card-media{' illust' if il else ''}"><img src="{src}" alt="{title}" loading="lazy" style="object-position:center {pos}">{VIDEO_BADGE[lang_of(P)] if "youtube" in detail else ""}</div>
   <div class="card-body"><h3 class="card-title">{title}</h3><p class="card-lead">{lead}</p></div>
