@@ -64,7 +64,11 @@ def page(C, lang):
                       f'<div class="video"><iframe data-src="https://www.youtube-nocookie.com/embed/{vid}?rel=0" title="{t}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>{steps}',
                       P, src=f"{P}assets/img/illust/{k.lower()}.svg") for vid, k, t, l, steps in C.VIDEOS)
     rc = C.RECRUIT
-    recruit = card_text("recruit", 1, rc[0], rc[1], rc[2], rc[3], rc[5])
+    recruit = f"""<article class="card hcard reveal" data-group="recruit" id="c-{rc[0]}" data-img="{P}assets/img/staff.jpg" data-alt="{rc[2]}" data-pos="center 22%">
+  <div class="card-media"><img src="{P}assets/img/staff.jpg" alt="{rc[2]}" loading="lazy" style="object-position:center 22%"></div>
+  <div class="card-body"><h3 class="card-title">{rc[2]}</h3><p class="card-lead">{rc[3]}</p></div>
+  <div class="card-detail">{rc[5]}</div>
+</article>"""
 
     consult = "".join(f'<div class="reveal"><b>{t}</b><span class="big">{b}</span><p>{p}</p></div>' for t, b, p in C.CONSULT)
     facts = "".join(f"<li>{f}</li>" for f in C.HERO["facts"])
@@ -77,7 +81,7 @@ def page(C, lang):
     days_h = "".join(f"<th scope=\"col\">{d}</th>" for d in A["days"])
     slots = "".join(f'<tr><th scope="row">{s}</th>' + "".join(f'<td class="{x}">{"●" if x=="on" else "／"}</td>' for x in v) + "</tr>" for s, v in A["slots"])
     info_rows = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in A["rows"])
-    news = "".join(f'<li><time datetime="{d}">{d.replace("-", ".")}</time><span>{t}</span></li>' for d, t in C.NEWS[:2])  # show the latest 2 only
+    news = "".join(f'<li><time datetime="{d}">{d.replace("-", ".")}</time><span>{t}</span></li>' for d, t in C.NEWS[:1])  # latest item only, shown as a strip under the hero
     links = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for u, t, s in C.LINKS)
     R = C.RESERVE
     F = C.FOOT
@@ -153,6 +157,7 @@ def page(C, lang):
     <ul class="facts">{facts}</ul>
   </div></div>
 </section>
+<div class="news-strip" id="news"><div class="wrap"><span class="news-label">{S["news_h"]}</span><ul class="news">{news}</ul></div></div>
 
 <section class="section alt bg-photo" id="treatment">
   <div class="bg-layer" style="background-image:url(\'{P}assets/img/bg-treatment-room.jpg\')" aria-hidden="true"></div>
@@ -236,10 +241,10 @@ def page(C, lang):
   </div>
 </section>
 
-<section class="section alt" id="news">
-  <div class="wrap news-grid">
-    <div><div class="sec-head"><h2>{S["news_h"]}</h2></div><ul class="news">{news}</ul></div>
-    <div id="recruit"><div class="sec-head"><h2>{S["recruit_h"]}</h2></div><div class="grid">{recruit}</div></div>
+<section class="section alt compact" id="recruit">
+  <div class="wrap">
+    <div class="sec-head"><h2>{S["recruit_h"]}</h2></div>
+    <div class="recruit-row">{recruit}</div>
   </div>
 </section>
 
