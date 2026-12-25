@@ -155,7 +155,7 @@ ABOUT = [
 <h4>Our principles</h4>
 <ul><li><b>Patients first:</b> your health and happiness always come first</li><li><b>Skill:</b> true to the fundamentals while embracing modern dentistry</li><li><b>Teamwork:</b> modern care supported by our whole team</li></ul>
 <p>Our aim is to keep improving your quality of life.</p>"""),
- ("incho", "Director", "Meet the director", "Trained in oral surgery, Dr. Kato does not place implants. She puts all her effort into saving your natural teeth.", "director.jpg", "top",
+ ("incho", "Director", "Meet the director", "Trained in oral surgery, Dr. Kato does not place implants. She puts all her effort into saving your natural teeth.", "director-kato.jpg", "20%",
   """<h4>Her approach</h4>
 <p>Since the office opened in Shimbashi, the world and dentistry have changed a great deal. In the 2000s the work centered on cavities; today it is built around prevention.</p>
 <p>Making up for the confidence patients are missing is how Dr. Kato sees her job. Adults have 28 teeth, and she is committed to saving as many as possible so you can enjoy meals with your own teeth for life. Agreeing on the plan together matters, and reaching a result you are happy with is her goal.</p>

@@ -87,7 +87,7 @@
     var img = card.dataset.img, fit = card.dataset.fit === 'contain' ? ' contain' : '';
     var hero;
     if (img) {
-      hero = '<div class="sheet-hero' + fit + '"><img src="' + img + '" alt="' + (card.dataset.alt || '') + '" draggable="false">' +
+      hero = '<div class="sheet-hero' + fit + '"><img src="' + img + '" alt="' + (card.dataset.alt || '') + '" draggable="false"' + (card.dataset.pos ? ' style="object-position:' + card.dataset.pos + '"' : '') + '>' +
         '<button class="close-x" type="button" aria-label="' + L.close + '">' + ICON_X + '</button></div>';
     } else {
       var num = (card.querySelector('.num') || {}).textContent || '';
