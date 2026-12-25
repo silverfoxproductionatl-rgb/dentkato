@@ -406,7 +406,7 @@ def build_all():
                        related("当院について", [x for x in about_items if x[0] != ABOUT_URL[cid]] + policy))
         add(ABOUT_URL[cid], t, plain(l), body, [("当院について", "about/" if FULL else "#about")])
     for cid, k, t, l, img, d in C.EQUIP:
-        fig = f'<figure class="sub-hero"><img src="@@ROOT@@assets/img/{img}" alt="{esc(t)}" style="object-position:center {B.IMG_POS.get(img, "center")}"></figure>'
+        fig = f'<figure class="sub-hero full"><img src="@@ROOT@@assets/img/{img}" alt="{esc(t)}"></figure>'
         body = article(fig + f'<p class="lead">{l}</p>{fix_card_html(d)}',
                        related("ほかの設備", [x for x in equip_items if x[0] != EQUIP_URL[cid]]))
         add(EQUIP_URL[cid], t, plain(l), body, [("当院について", "about/"), (C.SEC["equip_h"], "setsubi/")] if FULL else [("当院について", "#about")])
