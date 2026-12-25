@@ -510,3 +510,7 @@ table.data th small{display:block;color:var(--ink-3);font-size:12px;white-space:
 .sec-lead{text-wrap:balance;text-wrap:pretty}
 .sec-lead .nw{white-space:nowrap;display:inline-block}
 .prose .lead .nw{white-space:nowrap;display:inline-block}
+
+/* hero photo shown at 85% (a little lighter) */
+.hero{background:#fff}
+.hero-media img{opacity:.85}
