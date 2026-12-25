@@ -349,6 +349,11 @@ def related(title, items):
     return f'<section class="related"><h2>{title}</h2>{link_list(items)}</section>'
 
 
+# extra photos shown only on an equipment page
+EQUIP_EXTRA = {
+    "ct": '<figure class="photo-full"><img src="@@ROOT@@assets/img/xray-room.jpg" alt="エックス線撮影室の入口" loading="lazy" width="1600" height="1067"><figcaption>エックス線撮影室</figcaption></figure>',
+}
+
 # ---------------------------------------------------------------- build
 PAGES = {}   # path -> (title, html)
 TITLES = {}  # path -> title (for sitemap and related lists)
@@ -407,7 +412,8 @@ def build_all():
         add(ABOUT_URL[cid], t, plain(l), body, [("当院について", "about/" if FULL else "#about")])
     for cid, k, t, l, img, d in C.EQUIP:
         fig = f'<figure class="sub-hero full"><img src="@@ROOT@@assets/img/{img}" alt="{esc(t)}"></figure>'
-        body = article(fig + f'<p class="lead">{l}</p>{fix_card_html(d)}',
+        extra = EQUIP_EXTRA.get(cid, "")
+        body = article(fig + f'<p class="lead">{l}</p>{fix_card_html(d)}{extra}',
                        related("ほかの設備", [x for x in equip_items if x[0] != EQUIP_URL[cid]]))
         add(EQUIP_URL[cid], t, plain(l), body, [("当院について", "about/"), (C.SEC["equip_h"], "setsubi/")] if FULL else [("当院について", "#about")])
     add("setsubi/", C.SEC["equip_h"], plain(C.SEC["equip_lead"]),
