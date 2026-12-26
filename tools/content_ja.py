@@ -13,8 +13,13 @@ NAV = [("#treatment", "診療内容"), ("#about", "当院について"), ("#flow
 DRAWER = NAV + [("#care", "歯の磨き方")]
 
 HERO = dict(
-    h1='<span class="nw">自分の歯を、</span><br><span class="nw">できるだけ<em>削らない</em>、</span><br><span class="nw"><em>抜かない</em>。</span>',
-    sub="お口の中から、からだ全体の健康を目指します。咬み合わせ治療と歯周病治療を柱に、ひとりひとりのお話をじっくり伺いながら治療方針を一緒に考える、新橋の歯科医院です。",
+    h1='<span class="nw">自分の歯のこと、</span><br><span class="nw">よく<em>知って</em>いますか。</span>',
+    sub=('<span class="hs">痛くなってから行く歯医者は、もう昔の話です。</span>'
+         '<span class="hs">できるだけ削らない、抜かない。<span class="nw">そして、治療をくり返さない。</span></span>'
+         '<span class="hs">自分の歯を大事にしたいから、<span class="nw">私はインプラントをやりません。</span></span>'
+         '<span class="hs gap">歯だけでなく、咬み合わせ、舌、頭の位置、<span class="nw">呼吸、姿勢、足の動きまで診ます。</span></span>'
+         '<span class="hs">治療の前に、<span class="nw">まずご自分のからだを知ってください。</span></span>'
+         '<span class="hs">それが、かとうかずこデンタルオフィスの<span class="nw">考える歯科医療です。</span></span>'),
     cta1="03-3502-5952", cta1s="お電話でご予約", cta2="無料相談について",
     cta_web="オンライン仮予約", cta_mail="メールで問い合わせ", cta_note="オンライン予約は仮予約です。後ほど診療時間内にお電話で確定してください。", drawer_t="ご予約・お問い合わせ",
     facts=["JR新橋駅 徒歩3分", "都営三田線 内幸町駅A2出口 0分", "予約制（急患随時受付）", "各種保険取扱い"],
