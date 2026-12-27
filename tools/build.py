@@ -54,8 +54,8 @@ def card_photo(group, cid, kicker, title, lead, img, pos, detail, P, src=None):
 
 
 MORE = {  # card id -> individual page (Japanese pages only)
-    **{c: f"shinryo/{c}/" for c in ["occlusion", "perio", "caries", "denture", "aligner", "whitening", "prevent", "nutrition", "seitai", "superlizer"]},
-    "rinen": "about/rinen/", "incho": "about/incho/", "whole": "about/zentai/",
+    **{c: f"shinryo/{c}/" for c in ["kaiseki", "occlusion", "perio", "caries", "geka", "denture", "aligner", "whitening", "prevent", "nutrition", "seitai", "superlizer"]},
+    "incho": "about/incho/",
     "ct": "setsubi/ct/", "scanner": "setsubi/scanner/", "micro": "setsubi/nextvision/",
     "first": "flow/", "flow-perio": "flow/", "flow-occ": "flow/", "flow-denture": "flow/", "maintenance": "flow/",
 }
@@ -87,7 +87,12 @@ def page(C, lang):
     drawer = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in C.DRAWER)
 
     treat = "\n".join(card_photo("treatment", cid, k, t, l, img, "center", d + more(cid, en), P) for cid, k, t, l, g, d, img in C.TREAT)
-    about = "\n".join(card_photo("about", cid, k, t, l, img, pos, d + more(cid, en), P) for cid, k, t, l, img, pos, d in C.ABOUT)
+    if hasattr(C, "DIRECTOR_MSG"):
+        director = (f'<div class="director"><figure class="director-photo"><img src="{P}assets/img/director-kato.jpg" alt="院長 かとうかずこ" loading="lazy" width="800" height="1000"><figcaption>院長　かとうかずこ</figcaption></figure>'
+                    f'<div class="director-text"><h2>{S["about_h"]}</h2>{C.DIRECTOR_MSG}<p class="card-more"><a href="{P}about/incho/">略歴を見る ›</a></p></div></div>')
+    else:
+        about = "\n".join(card_photo("about", cid, k, t, l, img, pos, d + more(cid, en), P) for cid, k, t, l, img, pos, d in C.ABOUT)
+        director = f'<div class="sec-head"><h2>{S["about_h"]}</h2></div>\n    <div class="grid grid-3">{about}</div>'
     equip = "\n".join(card_photo("equipment", cid, k, t, l, img, IMG_POS.get(img, "center"), d + more(cid, en), P) for cid, k, t, l, img, d in C.EQUIP)
     flow = "\n".join(card_photo("flow", cid, k, t, l, None, "center", d + more(cid, en), P,
                                 src=f"{P}assets/img/illust/{FLOW_ART[cid]}.svg") for cid, k, t, l, g, d in C.FLOW)
@@ -199,15 +204,14 @@ def page(C, lang):
   <div class="bg-layer" style="background-image:url(\'{P}assets/img/bg-treatment-room.jpg\')" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head"><h2>{S["treat_h"]}</h2><p class="sec-lead">{S["treat_lead"]}</p><p class="card-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 15a1.6 1.6 0 0 1 2.6-1.8L9 15"/></svg>{"Tap a card to open it, then swipe left or right to see the others." if en else "カードをタップすると開きます。開いたら左右にスワイプして、ほかの項目もご覧いただけます。"}</p></div>
-    <div class="grid grid-5">{treat}</div>
+    <div class="grid grid-5 cols-4">{treat}</div>
   </div>
 </section>
 
 <section class="section" id="about">
   <div class="wrap">
-    <div class="sec-head"><h2>{S["about_h"]}</h2></div>
-    <div class="grid grid-3">{about}</div>
-    <div class="sec-head sub-head"><h2>{S["equip_h"]}</h2><p class="sec-lead">{S["equip_lead"]}</p></div>
+    {director}
+    <div class="sec-head sub-head" id="equip"><h2>{S["equip_h"]}</h2><p class="sec-lead">{S["equip_lead"]}</p></div>
     <div class="grid grid-3 small">{equip}</div>
   </div>
 </section>

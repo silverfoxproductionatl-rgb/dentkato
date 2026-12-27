@@ -211,6 +211,26 @@ ART["flow-maintenance"] = ("定期健診・メインテナンス", blob(200, 152
     f'<path d="M132,222 h18 M160,222 h18 M188,222 h18" stroke="{LINE}" stroke-width="2" stroke-dasharray="1 5"/>')
 
 
+# oral analysis: a standing figure and a tooth joined by a dotted line, with a magnifying glass
+ART["kaiseki"] = ("口腔解析歯科", blob(200, 150, 130, 106, SAGE_SOFT) +
+    f'<circle cx="128" cy="86" r="19" fill="{CREAM}" stroke="{LINE}" stroke-width="2.4"/>'
+    f'<path d="M128,107 C124,138 132,166 128,196 M92,130 C108,120 148,120 164,130 M128,196 L112,244 M128,196 L144,244" stroke="{LINE}" stroke-width="2.6"/>'
+    f'<path d="M152,100 C190,84 214,96 236,116" stroke="{LINE}" stroke-width="1.8" stroke-dasharray="2 7"/>'
+    + tooth(262, 150, .62, sw=2.2) +
+    f'<circle cx="262" cy="150" r="52" fill="#ffffff" fill-opacity=".25" stroke="{LINE}" stroke-width="2.6"/>'
+    f'<path d="M300,188 L330,224" stroke="{LINE}" stroke-width="8"/><path d="M300,188 L330,224" stroke="{CREAM}" stroke-width="3"/>')
+
+# oral surgery: open mouth with tongue, and the jaw joint marked
+ART["geka"] = ("口腔外科", blob(200, 150, 128, 104, SOFT) +
+    f'<path d="M104,150 C124,108 170,100 200,116 C230,100 276,108 296,150 C270,206 130,206 104,150 Z" fill="{CREAM}" stroke="{LINE}" stroke-width="2.6"/>'
+    f'<path d="M126,150 C160,132 240,132 274,150 C246,176 154,176 126,150 Z" fill="#ffffff" stroke="{LINE}" stroke-width="2.2"/>'
+    f'<path d="M150,160 C168,148 232,148 250,160 C236,182 164,182 150,160 Z" fill="{SOFT}" stroke="{LINE}" stroke-width="2.2"/>'
+    f'<path d="M200,152 V176" stroke="{LINE}" stroke-width="1.8"/>'
+    f'<path d="M146,142 h16 M170,138 h16 M194,137 h14 M216,138 h16 M240,142 h14" stroke="{LINE}" stroke-width="2"/>'
+    f'<circle cx="318" cy="96" r="13" fill="{SAGE_SOFT}" stroke="{SAGE}" stroke-width="2.2"/>'
+    f'<path d="M306,104 C298,116 296,128 296,140" stroke="{SAGE}" stroke-width="2" stroke-dasharray="2 6"/>')
+
+
 for key, (title, body) in ART.items():
     (OUT / f"{key}.svg").write_text(svg(body, title), encoding="utf-8")
 print("wrote", len(ART), "illustrations to", OUT)

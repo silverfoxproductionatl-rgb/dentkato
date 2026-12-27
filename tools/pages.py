@@ -18,7 +18,7 @@ LEG = json.loads((ROOT / "data/legacy-pages.json").read_text(encoding="utf-8"))
 
 # ---------------------------------------------------------------- site map of new URLs
 TREAT_URL = {t[0]: f"shinryo/{t[0]}/" for t in C.TREAT}
-ABOUT_URL = {"rinen": "about/rinen/", "incho": "about/incho/", "whole": "about/zentai/"}
+ABOUT_URL = {"incho": "about/incho/"}
 EQUIP_URL = {"ct": "setsubi/ct/", "scanner": "setsubi/scanner/", "micro": "setsubi/nextvision/"}
 
 # legacy pages: file -> (new url, category)
@@ -83,10 +83,10 @@ TREAT_RELATED = {
 OLD_TO_NEW = {
     "index.html": "", "index.htm": "", "site_map.htm": "sitemap/", "link.html": "sitemap/",
     "jikan.htm": "access/", "stuff.htm": "about/incho/",
-    "shinryo_annai.html": "shinryo/", "yoyaku.html": "", "rinen.html": "about/rinen/",
+    "shinryo_annai.html": "shinryo/", "yoyaku.html": "", "rinen.html": "about/incho/",
     "incho.html": "about/incho/", "Three_digital_machines/three.html": "setsubi/",
     "price.html": "price/", "kamiawase_shishubyo.html": "shinryo/occlusion/",
-    "zenntai_wo_miru.html": "about/zentai/", "hamigaki.html": "care/", "kyujin.html": "recruit/",
+    "zenntai_wo_miru.html": "about/incho/", "hamigaki.html": "care/", "kyujin.html": "recruit/",
     "superlizer.html": "shinryo/superlizer/", "kyousei.html": "shinryo/aligner/",
     "mushiba.html": "shinryo/caries/", "occlusion.html": "shinryo/occlusion/",
     "shishubyo.html": "shinryo/perio/", "ireba.html": "shinryo/denture/", "flow.html": "flow/",
@@ -354,10 +354,7 @@ EQUIP_EXTRA = {
     "ct": '<figure class="photo-full"><img src="@@ROOT@@assets/img/xray-room.jpg" alt="エックス線撮影室の入口" loading="lazy" width="1600" height="1067"><figcaption>エックス線撮影室</figcaption></figure>',
 }
 
-ABOUT_EXTRA = {
-    "incho": '<figure class="photo-full"><img src="@@ROOT@@assets/img/director-treating.jpg" alt="診療の様子" loading="lazy" width="1600" height="1066"><figcaption>診療の様子</figcaption></figure>',
-    "whole": '<figure class="photo-full"><img src="@@ROOT@@assets/img/treatment-room-wide.jpg" alt="診療室" loading="lazy" width="1600" height="1066"><figcaption>診療室</figcaption></figure>',
-}
+ABOUT_EXTRA = {}
 
 # ---------------------------------------------------------------- build
 PAGES = {}   # path -> (title, html)
@@ -412,15 +409,16 @@ def build_all():
     policy = [(u, legacy_title(f), "") for f, (u, c) in GUIDE.items() if c == "policy"] if FULL else []
     for cid, k, t, l, img, pos, d in C.ABOUT:
         fig = f'<figure class="sub-hero"><img src="@@ROOT@@assets/img/{img}" alt="{esc(t)}" style="object-position:{B.MODAL_POS.get(img, "center " + str(pos))}"></figure>'
-        body = article(fig + f'<p class="lead">{l}</p>{fix_card_html(d)}{ABOUT_EXTRA.get(cid, "")}',
+        lead_p = "" if hasattr(C, "DIRECTOR_MSG") else f'<p class="lead">{l}</p>'
+        body = article(fig + lead_p + f'{fix_card_html(d)}{ABOUT_EXTRA.get(cid, "")}',
                        related("当院について", [x for x in about_items if x[0] != ABOUT_URL[cid]] + policy))
-        add(ABOUT_URL[cid], t, plain(l), body, [("当院について", "about/" if FULL else "#about")])
+        add(ABOUT_URL[cid], t, plain(l), body, [("当院について", "about/")] if FULL else [])
     for cid, k, t, l, img, d in C.EQUIP:
         fig = f'<figure class="sub-hero full"><img src="@@ROOT@@assets/img/{img}" alt="{esc(t)}"></figure>'
         extra = EQUIP_EXTRA.get(cid, "")
         body = article(fig + f'<p class="lead">{l}</p>{fix_card_html(d)}{extra}',
                        related("ほかの設備", [x for x in equip_items if x[0] != EQUIP_URL[cid]]))
-        add(EQUIP_URL[cid], t, plain(l), body, [("当院について", "about/"), (C.SEC["equip_h"], "setsubi/")] if FULL else [("当院について", "#about")])
+        add(EQUIP_URL[cid], t, plain(l), body, [("当院について", "about/"), (C.SEC["equip_h"], "setsubi/")] if FULL else [(C.SEC["equip_h"], "#equip")])
     add("setsubi/", C.SEC["equip_h"], plain(C.SEC["equip_lead"]),
         article(f'<p class="lead">{C.SEC["equip_lead"]}</p>' + link_list(equip_items, "link-list cards")),
         [("当院について", "about/")])
