@@ -364,3 +364,24 @@ def _apply_director_revisions():
 
 
 _apply_director_revisions()
+
+
+# 2026-12-27  Aligner: fee, dental loan and free simulation (from Dr. Kato)
+def _aligner_fee():
+    global TREAT
+    out = []
+    for t in TREAT:
+        if t[0] == "aligner":
+            t = list(t)
+            old = "<p><b>Q. 費用は？</b><br>個人の歯の状態によって違いますが、従来の矯正より比較的お安くなります。</p>"
+            assert old in t[5]
+            t[5] = t[5].replace(old,
+                "<p><b>Q. 費用は？</b><br>マウスピースの枚数によって変わり、70万〜90万円くらいです。"
+                "デンタルローンを使うと、最長10年、月々のご返済を1万円未満にすることもできます。</p>"
+                "<p><b>Q. 治療の前に仕上がりを見られますか？</b><br>はい。術前と術後のシミュレーションを無料でご覧いただけます。</p>")
+            t = tuple(t)
+        out.append(t)
+    TREAT = out
+
+
+_aligner_fee()
