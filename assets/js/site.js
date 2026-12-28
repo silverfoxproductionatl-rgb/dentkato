@@ -248,3 +248,13 @@
   window.addEventListener('mousemove', function (e) { if (drag && drag.type === 'mouse') move(e.clientX, e.clientY, e); });
   window.addEventListener('mouseup', function () { if (drag && drag.type === 'mouse') end(); });
 })();
+
+/* News: remove items past their end date (Japan time), then show the newest one left. */
+(function () {
+  var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  document.querySelectorAll('.news li[data-until]').forEach(function (li) {
+    if (li.getAttribute('data-until') < today) li.remove();
+  });
+  var first = document.querySelector('.news li');
+  if (first) first.style.display = '';
+})();

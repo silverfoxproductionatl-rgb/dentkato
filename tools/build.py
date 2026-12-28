@@ -117,7 +117,15 @@ def page(C, lang):
     days_h = "".join(f"<th scope=\"col\">{d}</th>" for d in A["days"])
     slots = "".join(f'<tr><th scope="row">{s}</th>' + "".join(f'<td class="{x}">{"●" if x=="on" else "／"}</td>' for x in v) + "</tr>" for s, v in A["slots"])
     info_rows = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in A["rows"])
-    news = "".join(f'<li><time datetime="{d}">{d.replace("-", ".")}</time><span>{t}</span></li>' for d, t in C.NEWS[:1])  # latest item only, shown as a strip under the hero
+    # One item shows under the hero. Items with an end date carry it, followed by hidden spares up to the first permanent one;
+    # site.js drops expired items on the visitor's side (Japan time) and shows the next.
+    news = ""
+    for i, n in enumerate(C.NEWS):
+        d, t, until = n[0], n[1], (n[2] if len(n) > 2 else "")
+        attrs = (f' data-until="{until}"' if until else "") + (' style="display:none"' if i else "")
+        news += f'<li{attrs}><time datetime="{d}">{d.replace("-", ".")}</time><span>{t}</span></li>'
+        if not until:
+            break
     links = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for u, t, s in C.LINKS)
     R = C.RESERVE
     F = C.FOOT

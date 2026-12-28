@@ -75,13 +75,13 @@
   }
 
   /* ---------- news ---------- */
-  function resetNews() { editing.news = null; $('#nText').value = ''; $('#nDate').value = today(); $('#nCancel').hidden = true; }
+  function resetNews() { editing.news = null; $('#nText').value = ''; $('#nDate').value = today(); $('#nUntil').value = ''; $('#nCancel').hidden = true; }
   function same(a, b) { return a.date === b.date && a.text === b.text; }
   function drawNews() {
     var list = $('#nList'); list.textContent = '';
     news.slice().sort(function (a, b) { return b.date.localeCompare(a.date); }).forEach(function (n) {
-      row(list, n.date + '　' + n.text, function () {
-        editing.news = n; $('#nDate').value = n.date; $('#nText').value = n.text; $('#nCancel').hidden = false; scrollTo(0, 0);
+      row(list, n.date + '　' + n.text + (n.until ? '（' + n.until + 'まで）' : ''), function () {
+        editing.news = n; $('#nDate').value = n.date; $('#nText').value = n.text; $('#nUntil').value = n.until || ''; $('#nCancel').hidden = false; scrollTo(0, 0);
       }, function (btn) {
         if (confirm('このお知らせを消しますか？')) busy(btn, update('news', function (d) { return d.filter(function (x) { return !same(x, n); }); }).then(function (d) { news = d; drawNews(); }));
       });
@@ -91,6 +91,7 @@
   $('#nSave').onclick = function () {
     var item = { date: $('#nDate').value, text: $('#nText').value.trim() }, old = editing.news;
     if (!item.date || !item.text) return say('日付と内容を入れてください。', true);
+    if ($('#nUntil').value) item.until = $('#nUntil').value;
     busy(this, update('news', function (d) { return [item].concat(d.filter(function (x) { return !old || !same(x, old); })); }).then(function (d) { news = d; resetNews(); drawNews(); }));
   };
 
