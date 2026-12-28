@@ -94,6 +94,8 @@ OLD_TO_NEW = {
     "whitening.html": "shinryo/whitening/", "dentalcare.html": "shinryo/prevent/",
     "eiyougaku.html": "shinryo/nutrition/", "seitai.html": "shinryo/seitai/",
     "images/forum_gakukougougakkai.pdf": "assets/docs/forum-gakukougougakkai.pdf",
+    # Google ビジネスプロフィールの投稿が指している旧ページ
+    "temporomandibular/index.html": "shinryo/occlusion/",
 }
 for f, (u, _) in GUIDE.items():
     OLD_TO_NEW[f] = u
