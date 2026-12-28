@@ -4,7 +4,7 @@ Usage: python3 tools/build.py   (run from repo root)"""
 import hashlib, importlib.util, json, os, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE_URL = "https://silverfoxproductionatl-rgb.github.io/dentkato/"
+BASE_URL = "https://dentkato.com/"
 
 
 def load(name):
@@ -144,8 +144,6 @@ def page(C, lang):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{M["title"]}</title>
 <meta name="description" content="{M["desc"]}">
-<!-- Proposal preview: keep out of search results until the official launch -->
-<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{M["title"]}">
@@ -182,7 +180,6 @@ def page(C, lang):
 <div class="drawer" id="drawer"><div class="drawer-contact"><a class="btn primary" href="{tel_href}">{TEL_SVG}<span>{tel_txt}</span></a><a class="btn" href="https://airrsv.net/dentkatorsv/calendar" target="_blank" rel="noopener">{CAL_SVG}<span>{C.HERO["cta_web"]}</span></a><a class="btn" href="mailto:k-kato@k5.dion.ne.jp">{MAIL_SVG}<span>{C.HERO["cta_mail"]}</span></a></div><ul>{drawer}</ul></div>
 
 <main id="main">
-<div class="proposal-bar">{M["proposal"]}</div>
 
 <section class="hero" aria-label="{A["name"]}">
   <div class="hero-media"><img src="{P}assets/img/hero-waiting-2.jpg" alt="{C.HERO["cap"]}" fetchpriority="high"></div>

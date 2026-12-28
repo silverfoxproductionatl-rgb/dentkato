@@ -274,7 +274,6 @@ def shell(path, title, desc, body, crumbs, og_img="assets/img/hero-waiting-2.jpg
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="{BASE}{path}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{esc(full_title)}">
@@ -533,6 +532,17 @@ def write():
             new = {"care/": "#care", "recruit/": "#recruit", "shinryo/": "#treatment", "setsubi/": "#about"}.get(new, "")
         lines.append(f"https://dentkato.com/{old}\t{BASE}{new}")
     (ROOT / "data/redirects.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # GitHub Pages has no server redirects, so each old .htm address gets a small forwarding page
+    for line in lines[1:]:
+        old, new = line.split("\t")
+        rel = old[len("https://dentkato.com/"):]
+        if rel == "index.html" or not rel.endswith((".htm", ".html")):
+            continue
+        out = ROOT / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text('<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">'
+                       f'<meta http-equiv="refresh" content="0; url={new}"><link rel="canonical" href="{new}">'
+                       f'<title>ページが移動しました</title></head><body><p><a href="{new}">新しいページはこちらです</a></p></body></html>\n', encoding="utf-8")
     print(f"built {len(PAGES)} pages")
 
 

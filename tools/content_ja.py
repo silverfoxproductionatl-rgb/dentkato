@@ -259,7 +259,7 @@ RESERVE = dict(
     web_btn="Airリザーブで空き状況を見る（外部サイト）",
     mail_t="メールでのお問い合わせ", mail_p="メールの確認とお返事は遅れることが多いので、お急ぎの方はお電話でご連絡ください。",
     mail_btn="メールを作成する",
-    form_note="※既存サイトのメールフォーム（postmail）は本プレビューでは未接続のため、メールアドレスへの直接送信としています。",
+    form_note="",
 )
 
 NEWS = [("2026-12-25", "ホームページをリニューアル中です。"), ("2021-04-08", "3月にスキャナー・NextVision（マイクロスコープ）・CT頭部断層撮影装置を導入しました。"),
@@ -275,7 +275,7 @@ RECRUIT = ("recruit-card", "Recruit", "歯科衛生士・歯科助手 募集", "
 <p class="note">※掲載内容は既存サイト記載時点の条件です。最新の募集状況はお問い合わせください。</p>
 <div class="sheet-foot"><a class="btn primary" href="tel:0335025952">03-3502-5952に電話</a><a class="btn" href="mailto:k-kato@k5.dion.ne.jp?subject=%E6%B1%82%E4%BA%BA%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">メールで応募</a></div>""")
 
-LINKS = [("https://dentkato.com/blog/", "院長ブログ", "院長の日々の発信"), ("https://ameblo.jp/dentkato", "スタッフブログ", "歯科に関係ない息抜きの話題も"),
+LINKS = [("https://ameblo.jp/dentkato", "スタッフブログ", "歯科に関係ない息抜きの話題も"),
          ("https://g.page/r/CZQ3UXGKC4PWEAE/review", "口コミを書く", "Googleで当院のレビューをどうぞ")]
 
 FOOT = dict(about="自分の歯をできるだけ削らない、抜かない。お口の中から体全体の健康を目指します。", menu_t="サイトメニュー", contact_t="ご予約・お問い合わせ",
