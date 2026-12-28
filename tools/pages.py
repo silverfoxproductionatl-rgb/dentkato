@@ -11,6 +11,7 @@ import build as B
 ROOT = B.ROOT
 BASE = B.BASE_URL
 C = B.load("content_ja")
+SEO = B.load("seo")
 # False: only the 20 page set (top page + 19 pages). True: also the pages carried over from the old site.
 FULL = False
 KEEP = None
@@ -264,6 +265,9 @@ def shell(path, title, desc, body, crumbs, og_img="assets/img/hero-waiting-2.jpg
         {"@type": "ListItem", "position": i + 1, "name": t, "item": BASE + u} for i, (t, u) in enumerate(cr)]}
     A, F = C.ACCESS, C.FOOT
     full_title = f"{title}｜かとうかずこデンタルオフィス（新橋の歯科）"
+    if path in SEO.PAGES:
+        head, desc = SEO.PAGES[path]
+        full_title = f"{head}｜{SEO.NAME}"
     foot_menu = "".join(f'<li><a href="{P}{h}">{t}</a></li>' for h, t in C.DRAWER)
     links = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for u, t, s in C.LINKS)
     tel = B.TEL_SVG

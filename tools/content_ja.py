@@ -403,3 +403,14 @@ def html_escape(s):
 
 
 _admin_data()
+
+
+def _seo_top():
+    import importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location("seo", pathlib.Path(__file__).with_name("seo.py"))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    head, desc = m.PAGES[""]
+    META.update(title=f"{head}｜{m.NAME}", desc=desc)
+
+
+_seo_top()
