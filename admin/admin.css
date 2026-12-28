@@ -1,0 +1,19 @@
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-size:18px;line-height:1.7;background:#f5f0e8;color:#33302b}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-bottom:1px solid #ddd4c6}
+main{max-width:1100px;margin:0 auto;padding:16px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{padding:8px 18px;border:1px solid #33302b;border-radius:999px;background:#fff;cursor:pointer}
+button.big{padding:12px 28px;margin:6px 8px 6px 0}
+button.primary{background:#8a5a3b;border-color:#8a5a3b;color:#fff}
+button:disabled{opacity:.5}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid #bdb3a3;border-radius:8px;background:#fff}
+label{display:block;margin:12px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs .on{background:#33302b;color:#fff}
+.hint{color:#6d665c;font-size:16px}
+.list{list-style:none;padding:0}.list li{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#fff;border-radius:10px;padding:10px 14px;margin:8px 0}
+.list span{flex:1;overflow-wrap:anywhere}.list button{white-space:nowrap;font-size:16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bar select{width:auto;flex:1;min-width:200px}
+#view{width:100%;height:75vh;border:1px solid #bdb3a3;border-radius:8px;background:#fff}
+#msg{position:sticky;top:0;z-index:5;margin:0;padding:12px 16px;background:#33302b;color:#fff;text-align:center}
+#msg.bad{background:#9b2c2c}

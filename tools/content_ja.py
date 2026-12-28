@@ -385,3 +385,21 @@ def _aligner_fee():
 
 
 _aligner_fee()
+
+
+# ---------- 管理画面（/admin/）で変更する内容 ----------
+def _admin_data():
+    import json, pathlib
+    d = pathlib.Path(__file__).resolve().parent.parent / "data"
+    news = json.loads((d / "news.json").read_text(encoding="utf-8"))
+    NEWS[:] = [(n["date"], html_escape(n["text"])) for n in sorted(news, key=lambda n: n["date"], reverse=True)]
+    if json.loads((d / "blog.json").read_text(encoding="utf-8")) and ("blog/", "ブログ") not in DRAWER:
+        DRAWER.append(("blog/", "ブログ"))
+
+
+def html_escape(s):
+    import html
+    return html.escape(s, quote=False)
+
+
+_admin_data()

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'self'">
+<title>管理画面｜かとうかずこデンタルオフィス</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header><b>かとうかずこデンタルオフィス　管理画面</b><button id="logout" hidden>ログアウト</button></header>
+<p id="msg" role="status" hidden></p>
+
+<main>
+<section id="login">
+  <h1>ログイン</h1>
+  <p>お渡しした「合言葉」を貼り付けてください。一度入れると、このパソコンでは次から入力しなくて大丈夫です。</p>
+  <input id="token" type="password" autocomplete="off" aria-label="合言葉">
+  <button class="big primary" id="loginBtn">ログイン</button>
+</section>
+
+<div id="app" hidden>
+  <nav class="tabs">
+    <button data-tab="news" class="on">お知らせ</button>
+    <button data-tab="blog">ブログ</button>
+    <button data-tab="text">文章をなおす</button>
+  </nav>
+
+  <section id="tab-news" class="tab">
+    <h2>お知らせを書く</h2>
+    <p class="hint">トップページには、日付がいちばん新しい1件が出ます。</p>
+    <label>日付<input id="nDate" type="date"></label>
+    <label>内容<textarea id="nText" rows="3"></textarea></label>
+    <button class="big primary" id="nSave">公開する</button>
+    <button class="big" id="nCancel" hidden>やめる</button>
+    <ul class="list" id="nList"></ul>
+  </section>
+
+  <section id="tab-blog" class="tab" hidden>
+    <h2>ブログを書く</h2>
+    <p class="hint">患者さんのお名前や顔がわかる写真は、のせないでください。</p>
+    <label>日付<input id="bDate" type="date"></label>
+    <label>題名<input id="bTitle" type="text"></label>
+    <label>本文（1行あけると段落になります）<textarea id="bBody" rows="12"></textarea></label>
+    <label>写真（なくても大丈夫です）<input id="bPhoto" type="file" accept="image/*"></label>
+    <button class="big primary" id="bSave">公開する</button>
+    <button class="big" id="bCancel" hidden>やめる</button>
+    <ul class="list" id="bList"></ul>
+  </section>
+
+  <section id="tab-text" class="tab" hidden>
+    <h2>文章をなおす</h2>
+    <p class="hint">下のページで、点線の文章を押して打ち直し、「保存して公開」を押してください。同じ文章があるほかのページも、いっしょに変わります。</p>
+    <div class="bar"><select id="page" aria-label="ページ"></select><button class="big primary" id="tSave">保存して公開</button><button class="big" id="tUndo">打ち直す前にもどす</button></div>
+    <iframe id="view" title="ページ"></iframe>
+  </section>
+</div>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

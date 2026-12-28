@@ -1,0 +1,32 @@
+name: Update site from admin
+on:
+  push:
+    branches: [main]
+    paths: ["data/news.json", "data/blog.json", "data/edits.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: update-site
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install beautifulsoup4
+      - run: cd tools && python build.py && python pages.py && python apply.py
+      - run: |
+          git add -A -- . ':!tools/__pycache__'
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="site-admin" -c user.email="actions@users.noreply.github.com" commit -q -m "Update pages from admin"
+          git push -q origin HEAD:main
+      - run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
