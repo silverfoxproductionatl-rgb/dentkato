@@ -561,3 +561,7 @@ table.data th small{display:block;color:var(--ink-3);font-size:12px;white-space:
 .sub-body .prose:has(.price-page){max-width:760px;margin:0 auto}
 /* 13 treatment cards: center the last one, same width as the others */
 @media (min-width:1025px){.grid-5.cols-4>.card:last-child:nth-child(4n+1){grid-column:2/span 2;justify-self:center;width:calc(50% - var(--gap)/2)}}
+/* small staff blog link, lower right of the hero */
+.hero-blog{position:absolute;z-index:2;bottom:16px;right:max(var(--pad-x),calc((100% - var(--maxw)) / 2));padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12.5px;line-height:1.6;text-decoration:none;box-shadow:0 4px 14px rgba(20,14,10,.22)}
+.hero-blog:hover{background:#fff}
+@media (max-width:560px){.hero-blog{bottom:8px;right:12px;font-size:12px}}
