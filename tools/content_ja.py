@@ -420,3 +420,8 @@ def _seo_top():
 
 
 _seo_top()
+
+
+# the price list has its own page; the menu goes straight to it
+NAV = [("price/" if h == "#price" else h, t) for h, t in NAV]
+DRAWER = [("price/" if h == "#price" else h, t) for h, t in DRAWER]

@@ -438,11 +438,16 @@ def build_all():
 
     PR = C.PRICE
     def rows(items):
-        return "".join(f'<tr><th scope="row">{a}{f"<small>{b}</small>" if b else ""}</th><td>{c}</td></tr>' for a, b, c in items)
-    price = (f'<p class="lead">{PR["tax"]}</p><h2>{PR["ins_title"]}</h2><table class="data price">{rows(PR["ins"])}</table>'
-             f'<h2>{PR["self_title"]}</h2><table class="data price">{rows(PR["self"])}</table>'
-             "".join(f"<p>{x}</p>" for x in PR.get("extra", [])) + f'<h3>{PR["note1_t"]}</h3>' + "".join(f"<p>{p}</p>" for p in PR["note1"]) +
-             f'<h3>{PR["note2_t"]}</h3>' + "".join(f"<p>{p}</p>" for p in PR["note2"]) + f'<p>{PR["nta"]}</p>')
+        return "".join(f'<div class="row"><dt>{a}{f"<small>{b}</small>" if b else ""}</dt><dd>{c}</dd></div>' for a, b, c in items)
+    box = lambda title, items, extra="": f'<section class="price-box price-table"><h2>{title}</h2><dl>{rows(items)}</dl>{extra}</section>'
+    extra = "".join(f"<li>{x}</li>" for x in PR.get("extra", []))
+    price = (f'<div class="price-page"><p class="lead">新橋・内幸町のかとうかずこデンタルオフィスの治療費の目安です。{PR["tax"]}</p>'
+             + box(PR["ins_title"] + "の料金", PR["ins"])
+             + box(PR["self_title"] + "の料金", PR["self"], f'<ul class="price-extra">{extra}</ul>' if extra else "")
+             + '<h2>治療内容を見る</h2><ul class="price-links">'
+             + "".join(f'<li><a href="@@ROOT@@shinryo/{k}/">{t}</a></li>' for k, t in [("perio", "歯周病治療"), ("occlusion", "咬み合わせ（BBO咬合治療）"), ("denture", "義歯（入れ歯）"), ("caries", "虫歯治療・歯の痛み"), ("aligner", "マウスピース矯正"), ("whitening", "ホワイトニング")])
+             + '</ul>' + f'<h3>{PR["note1_t"]}</h3>' + "".join(f"<p>{p}</p>" for p in PR["note1"])
+             + f'<h3>{PR["note2_t"]}</h3>' + "".join(f"<p>{p}</p>" for p in PR["note2"]) + f'<p>{PR["nta"]}</p></div>')
     add("price/", C.SEC["price_h"], "かとうかずこデンタルオフィスの保険診療・自費診療の料金の目安",
         article(price, related("料金に関するページ", [(GUIDE["kougou-ryokin.htm"][0], legacy_title("kougou-ryokin.htm"), "")]) if FULL else ""), [])
 
