@@ -445,7 +445,7 @@ def build_all():
              + box(PR["ins_title"] + "の料金", PR["ins"])
              + box(PR["self_title"] + "の料金", PR["self"], f'<ul class="price-extra">{extra}</ul>' if extra else "")
              + '<h2>治療内容を見る</h2><ul class="price-links">'
-             + "".join(f'<li><a href="@@ROOT@@shinryo/{k}/">{t}</a></li>' for k, t in [("perio", "歯周病治療"), ("occlusion", "咬み合わせ（BBO咬合治療）"), ("denture", "義歯（入れ歯）"), ("caries", "虫歯治療・歯の痛み"), ("aligner", "マウスピース矯正"), ("whitening", "ホワイトニング")])
+             + "".join(f'<li><a href="@@ROOT@@shinryo/{k}/">{t}</a></li>' for k, t in [("perio", "歯周病治療"), ("occlusion", "咬み合わせ（BBO咬合治療）"), ("denture", "義歯（入れ歯）"), ("caries", "虫歯治療・歯の痛み"), ("kids", "小児育成歯科"), ("aligner", "マウスピース矯正"), ("whitening", "ホワイトニング")])
              + '</ul>' + f'<h3>{PR["note1_t"]}</h3>' + "".join(f"<p>{p}</p>" for p in PR["note1"])
              + f'<h3>{PR["note2_t"]}</h3>' + "".join(f"<p>{p}</p>" for p in PR["note2"]) + f'<p>{PR["nta"]}</p></div>')
     add("price/", C.SEC["price_h"], "かとうかずこデンタルオフィスの保険診療・自費診療の料金の目安",

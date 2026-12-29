@@ -425,3 +425,55 @@ _seo_top()
 # the price list has its own page; the menu goes straight to it
 NAV = [("price/" if h == "#price" else h, t) for h, t in NAV]
 DRAWER = [("price/" if h == "#price" else h, t) for h, t in DRAWER]
+
+
+# 2026-12-29  From Dr. Kato: children's dentistry gets its own card, new aligner steps, perio mouth photos removed
+def _director_1229():
+    global TREAT
+    T = {t[0]: list(t) for t in TREAT}
+
+    c = T["caries"]
+    a = c[5].index("<h4>小児育成歯科</h4>")
+    old_kids = c[5][a:].replace("<h4>小児育成歯科</h4>", "<h4>永久歯が生えそろうまで</h4>")
+    c[5] = c[5][:a].rstrip()
+    c[2] = "虫歯治療・歯の痛み"
+
+    kids_lead = "歯並びだけではなく、お口の本来の動きをしっかり使えるように育てましょう。"
+    T["kids"] = ["kids", "Kids", "子どものお口を育てる歯科（小児育成歯科）", kids_lead, "",
+        "<h4>お子さま、こんなことはありませんか？</h4>"
+        "<ul><li>いつもお口を半開きにしている</li><li>歯に舌を押し付けている</li><li>お食事中、くちゃくちゃ音がする</li><li>舌足らずの喋り方をしている</li></ul>"
+        "<p>当オフィスでは、歯の生え変わりとともに、舌の良い位置（good position）、上下の歯の安定した咬み合わせ、そして呼吸や飲み込み方までしっかりチェックしていきます。</p>"
+        "<h4>トレーナーの使用</h4><p>マウスピース型の装置を使って、顎、呼吸、舌の位置を成長に合わせて良い位置に誘導していきます。</p>"
+        "<h4>MFT（お口の筋トレ）</h4><p>舌や唇の使い方、食べる、飲み込む、話すには、時としてトレーニングが必要なことがあります。</p>"
+        "<p>お子さま一人ひとりの成長に合わせて、必要があれば治療をし、筋トレをして、将来の健康につなげていきましょう。</p>"
+        + old_kids, "illust/kids.svg"]
+
+    al = T["aligner"]
+    assert "2〜3週間ごとに交換して" in al[5]
+    al[5] = al[5].replace("2〜3週間ごとに交換して", "週に一度、上下のセットを交換して")
+    a, b = al[5].index("<h4>治療の手順</h4>"), al[5].index("<h4>メリット</h4>")
+    al[5] = al[5][:a] + (
+        "<h4>治療の手順</h4><ol><li>カウンセリング</li><li>スキャン</li><li>1〜2日で、動画のシミュレーションを作成</li>"
+        "<li>ご了承のあと、マウスピースを発注</li><li>2〜3週間でマウスピースが完成（数十枚のセット）</li>"
+        "<li>週に一度、上下セットを取り替える</li><li>順番に、最後まで入れ終わる</li></ol>"
+        "<p>最後まで順番を間違えないように、きちんとルールを守って入れることが成功の秘訣です。</p>"
+        "<p>皆さんのニコニコスマイルが、私の一番の幸せです。</p>") + al[5][b:]
+
+    p = T["perio"]
+    a = p[5].index("<h4>中等度歯周病治療例")
+    b = p[5].find("<h4>", a + 4)
+    rest = p[5][b:] if b != -1 else ""
+    block = p[5][a:b] if b != -1 else p[5][a:]
+    tail = block.split("改善を目指します。</p>", 1)
+    p[5] = p[5][:a] + (tail[1] if len(tail) > 1 else "") + rest
+    assert "perio-before" not in p[5]
+
+    order = []
+    for t in TREAT:
+        order.append(t[0])
+        if t[0] == "caries":
+            order.append("kids")
+    TREAT = [tuple(T[k]) for k in order]
+
+
+_director_1229()

@@ -81,6 +81,12 @@ ART["caries"] = ("虫歯治療", blob(200, 150, 112, 112, SOFT) + tooth(200, 152
     f'<path d="M180,108 C186,98 214,98 220,108 C224,118 214,128 200,128 C186,128 176,118 180,108 Z" fill="#ffffff" stroke="{LINE}" stroke-width="2"/>'
     + sparkle(280, 96, 12) + sparkle(304, 128, 6) + sparkle(122, 210, 7, SAGE))
 
+# children: a U shaped trainer around a small tooth
+ART["kids"] = ("子どものお口を育てる歯科", blob(200, 150, 118, 108, SAGE_SOFT) +
+    f'<path d="M104,100 C104,252 296,252 296,100 L260,100 C260,204 140,204 140,100 Z" fill="{SOFT}" stroke="{LINE}" stroke-width="2.4"/>'
+    + tooth(200, 112, 0.72) +
+    f'<path d="M122,108 C124,226 276,226 278,108" stroke="{LINE}" stroke-width="2"/>')
+
 # 4 denture: U shaped arch with a row of teeth
 def arch():
     out = [f'<path d="M108,96 C108,236 292,236 292,96 L262,96 C262,196 138,196 138,96 Z" fill="{SOFT}" stroke="{LINE}" stroke-width="2.4"/>']

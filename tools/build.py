@@ -54,7 +54,7 @@ def card_photo(group, cid, kicker, title, lead, img, pos, detail, P, src=None):
 
 
 MORE = {  # card id -> individual page (Japanese pages only)
-    **{c: f"shinryo/{c}/" for c in ["kaiseki", "occlusion", "perio", "caries", "geka", "denture", "aligner", "whitening", "prevent", "nutrition", "seitai", "superlizer"]},
+    **{c: f"shinryo/{c}/" for c in ["kaiseki", "occlusion", "perio", "caries", "geka", "denture", "kids", "aligner", "whitening", "prevent", "nutrition", "seitai", "superlizer"]},
     "incho": "about/incho/",
     "ct": "setsubi/ct/", "scanner": "setsubi/scanner/", "micro": "setsubi/nextvision/",
     "first": "flow/", "flow-perio": "flow/", "flow-occ": "flow/", "flow-denture": "flow/", "maintenance": "flow/",
