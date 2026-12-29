@@ -441,7 +441,7 @@ def build_all():
         return "".join(f'<tr><th scope="row">{a}{f"<small>{b}</small>" if b else ""}</th><td>{c}</td></tr>' for a, b, c in items)
     price = (f'<p class="lead">{PR["tax"]}</p><h2>{PR["ins_title"]}</h2><table class="data price">{rows(PR["ins"])}</table>'
              f'<h2>{PR["self_title"]}</h2><table class="data price">{rows(PR["self"])}</table>'
-             f'<h3>{PR["note1_t"]}</h3>' + "".join(f"<p>{p}</p>" for p in PR["note1"]) +
+             "".join(f"<p>{x}</p>" for x in PR.get("extra", [])) + f'<h3>{PR["note1_t"]}</h3>' + "".join(f"<p>{p}</p>" for p in PR["note1"]) +
              f'<h3>{PR["note2_t"]}</h3>' + "".join(f"<p>{p}</p>" for p in PR["note2"]) + f'<p>{PR["nta"]}</p>')
     add("price/", C.SEC["price_h"], "かとうかずこデンタルオフィスの保険診療・自費診療の料金の目安",
         article(price, related("料金に関するページ", [(GUIDE["kougou-ryokin.htm"][0], legacy_title("kougou-ryokin.htm"), "")]) if FULL else ""), [])

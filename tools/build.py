@@ -205,6 +205,20 @@ def page(C, lang):
 </section>
 <div class="news-strip" id="news"><div class="wrap"><span class="news-label">{S["news_h"]}</span><ul class="news">{news}</ul></div></div>
 
+<section class="section price-top" id="price">
+  <div class="wrap">
+    <div class="price-box">
+      <div class="sec-head"><h2>{S["price_h"]}</h2><p class="sec-lead">{PR["tax"]}</p></div>
+      <div class="price-grid">
+        <div class="price-table"><h3>{PR["ins_title"]}</h3><dl>{rows(PR["ins"])}</dl></div>
+        <div class="price-table"><h3>{PR["self_title"]}</h3><dl>{rows(PR["self"])}</dl></div>
+      </div>
+      <ul class="price-extra">{"".join(f"<li>{x}</li>" for x in PR.get("extra", []))}</ul>
+      <p class="price-more"><a href="price/">自費と保険の違い・医療費控除について ›</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="section alt bg-photo" id="treatment">
   <div class="bg-layer" style="background-image:url(\'{P}assets/img/bg-treatment-room.jpg\')" aria-hidden="true"></div>
   <div class="wrap">
@@ -236,19 +250,7 @@ def page(C, lang):
   </div>
 </section>
 
-<section class="section alt" id="price">
-  <div class="wrap">
-    <div class="sec-head"><h2>{S["price_h"]}</h2><p class="sec-lead">{PR["tax"]}</p></div>
-    <div class="price-grid">
-      <div class="price-table reveal"><h3>{PR["ins_title"]}</h3><dl>{rows(PR["ins"])}</dl></div>
-      <div class="price-table reveal"><h3>{PR["self_title"]}</h3><dl>{rows(PR["self"])}</dl></div>
-    </div>
-    <div class="price-note">
-      <div><b>{PR["note1_t"]}</b>{"".join(f"<p>{p}</p>" for p in PR["note1"])}</div>
-      <div><b>{PR["note2_t"]}</b>{"".join(f"<p>{p}</p>" for p in PR["note2"])}<p>{PR["nta"]}</p></div>
-    </div>
-  </div>
-</section>
+
 
 <section class="section" id="access">
   <div class="wrap">
