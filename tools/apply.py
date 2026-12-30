@@ -79,7 +79,7 @@ def jp_date(d):
 
 def build_blog():
     shutil.rmtree(ROOT / "blog", ignore_errors=True)
-    posts = json.loads((ROOT / "data/blog.json").read_text(encoding="utf-8"))
+    posts = P.C.published_posts()
     if not posts:
         return []
     posts.sort(key=lambda p: (p["date"], p["id"]), reverse=True)
@@ -97,7 +97,7 @@ def build_blog():
         made[url] = P.shell(url, P.esc(p["title"]), P.plain(paras)[:110], body, [("ブログ", "blog/")],
                             **({"og_img": img} if img else {}))
         items.append((url, p["title"], jp_date(p["date"])))
-    made["blog/"] = P.shell("blog/", "ブログ", "かとうかずこデンタルオフィスのブログ", P.article(P.link_list(items)), [])
+    made["blog/"] = P.shell("blog/", "ブログ", "かとうかずこデンタルオフィスのブログ", P.article(P.link_list(items) + '<p><a href="https://ameblo.jp/dentkato" target="_blank" rel="noopener">以前のブログ（アメブロ）を見る ›</a></p>'), [])
     for path, htm in made.items():
         out = ROOT / path / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)

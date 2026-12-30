@@ -96,12 +96,13 @@
   };
 
   /* ---------- blog ---------- */
-  function resetBlog() { editing.blog = null; $('#bTitle').value = ''; $('#bBody').value = ''; $('#bPhoto').value = ''; $('#bDate').value = today(); $('#bCancel').hidden = true; }
+  function resetBlog() { editing.blog = null; $('#bTitle').value = ''; $('#bBody').value = ''; $('#bPhoto').value = ''; $('#bDate').value = today(); $('#bCancel').hidden = true; label(); }
+  function label() { $('#bSave').textContent = $('#bDate').value > today() ? '予約する' : '公開する'; }
   function drawBlog() {
     var list = $('#bList'); list.textContent = '';
     blog.slice().sort(function (a, b) { return (b.date + b.id).localeCompare(a.date + a.id); }).forEach(function (p) {
-      row(list, p.date + '　' + p.title, function () {
-        editing.blog = p; $('#bDate').value = p.date; $('#bTitle').value = p.title; $('#bBody').value = p.body; $('#bPhoto').value = ''; $('#bCancel').hidden = false; scrollTo(0, 0);
+      row(list, p.date + '　' + p.title + (p.date > today() ? '（予約中）' : ''), function () {
+        editing.blog = p; $('#bDate').value = p.date; $('#bTitle').value = p.title; $('#bBody').value = p.body; $('#bPhoto').value = ''; $('#bCancel').hidden = false; label(); scrollTo(0, 0);
       }, function (btn) {
         if (confirm('「' + p.title + '」を消しますか？')) busy(btn, update('blog', function (d) { return d.filter(function (x) { return x.id !== p.id; }); }).then(function (d) { blog = d; drawBlog(); }));
       });
@@ -116,6 +117,7 @@
     });
   }
   $('#bCancel').onclick = resetBlog;
+  $('#bDate').oninput = label;
   $('#bSave').onclick = function () {
     var old = editing.blog, file = $('#bPhoto').files[0];
     var post = { id: old ? old.id : today() + '-' + Date.now().toString(36), date: $('#bDate').value, title: $('#bTitle').value.trim(), body: $('#bBody').value.trim(), image: old ? old.image || '' : '' };
@@ -127,7 +129,9 @@
     }
     busy(this, photo.then(function () {
       return update('blog', function (d) { return [post].concat(d.filter(function (x) { return x.id !== post.id; })); });
-    }).then(function (d) { blog = d; resetBlog(); drawBlog(); }));
+    }).then(function (d) { blog = d; resetBlog(); drawBlog(); }).then(function () {
+      if (post.date > today()) setTimeout(function () { say('予約しました。' + post.date + ' の朝に公開されます。'); });
+    }));
   };
 
   /* ---------- rewrite text on the page ---------- */

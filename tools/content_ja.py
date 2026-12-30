@@ -394,12 +394,19 @@ _aligner_fee()
 
 
 # ---------- 管理画面（/admin/）で変更する内容 ----------
+def published_posts():
+    """Blog posts whose date has arrived (Japan time). Later dates are reserved posts."""
+    import datetime, json, pathlib
+    f = pathlib.Path(__file__).resolve().parent.parent / "data" / "blog.json"
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
+    return [p for p in json.loads(f.read_text(encoding="utf-8")) if p["date"] <= today]
+
 def _admin_data():
     import json, pathlib
     d = pathlib.Path(__file__).resolve().parent.parent / "data"
     news = json.loads((d / "news.json").read_text(encoding="utf-8"))
     NEWS[:] = [(n["date"], html_escape(n["text"]), n.get("until", "")) for n in sorted(news, key=lambda n: n["date"], reverse=True)]
-    if json.loads((d / "blog.json").read_text(encoding="utf-8")) and ("blog/", "ブログ") not in DRAWER:
+    if published_posts() and ("blog/", "ブログ") not in DRAWER:
         DRAWER.append(("blog/", "ブログ"))
 
 

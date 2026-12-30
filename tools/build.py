@@ -83,6 +83,8 @@ def page(C, lang):
                else f'<div class="lang" aria-label="言語"><span aria-current="true">JP</span><a href="en/" hreflang="en" lang="en">EN</a></div>')
 
     lang_sw = ""  # Japanese only
+    blog_link = (f'href="{P}blog/"' if C.published_posts()
+                 else 'href="https://ameblo.jp/dentkato" target="_blank" rel="noopener"')
     nav = "".join(f'<a class="nav-link" href="{h}">{t}</a>' for h, t in C.NAV)
     drawer = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in C.DRAWER)
 
@@ -192,7 +194,7 @@ def page(C, lang):
 <section class="hero" aria-label="{A["name"]}">
   <div class="hero-media"><img src="{P}assets/img/hero-waiting-2.jpg" alt="{C.HERO["cap"]}" fetchpriority="high"></div>
   <a class="hero-recruit" href="#recruit"><img src="{P}assets/img/staff.jpg" alt="" width="56" height="56"><span><b>{"Now hiring" if en else "スタッフ募集中"}</b><small>{"Dental hygienists and assistants" if en else "歯科衛生士・歯科助手"} ›</small></span></a>
-  <a class="hero-blog" href="https://ameblo.jp/dentkato" target="_blank" rel="noopener">{"Staff blog" if en else "スタッフブログ"} ›</a>
+  <a class="hero-blog" {blog_link}>{"Staff blog" if en else "スタッフブログ"} ›</a>
   <div class="hero-text"><div class="wrap">
     <h1>{C.HERO["h1"]}</h1>
     <p class="hero-sub">{C.HERO["sub"]}</p>
