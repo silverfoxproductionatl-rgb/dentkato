@@ -573,5 +573,6 @@ table.data th small{display:block;color:var(--ink-3);font-size:12px;white-space:
 .price-cta{background:#fffbfb}
 .price-cta-btn,.price-cta-btn:hover{background:#f9e6eb;border-color:#f9e6eb;color:#5e2437}
 .price-cta-btn small,.price-cta-btn:hover small{color:#5e2437}
-.btn.primary,.btn.primary:hover,.btn-tel,.btn-tel:hover{background:#f9e6eb!important;border-color:#f9e6eb!important;color:#5e2437!important}
+.btn.primary,.btn.primary:hover,.btn-tel,.btn-tel:hover{background:#eeb2c3!important;border-color:#eeb2c3!important;color:#4d1b2b!important}
 #treatment h2,.card-title{color:#923a56}
+@media (max-width:1024px){.grid-5,.grid-3:not(.small){grid-auto-rows:auto}}
