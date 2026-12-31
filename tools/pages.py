@@ -270,6 +270,8 @@ def shell(path, title, desc, body, crumbs, og_img="assets/img/hero-waiting-2.jpg
     if path in SEO.PAGES:
         head, desc = SEO.PAGES[path]
         full_title = f"{head}｜{SEO.NAME}"
+    elif len(desc) < 60:
+        desc += " 港区新橋（内幸町駅すぐ）の歯科、かとうかずこデンタルオフィス。"
     foot_menu = "".join(f'<li><a href="{P}{h}">{t}</a></li>' for h, t in C.DRAWER)
     links = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for u, t, s in C.LINKS)
     tel = B.TEL_SVG
@@ -517,6 +519,16 @@ def build_all():
     return []
 
 
+OLD_PATHS = {
+    "orthodontics/": "shinryo/aligner/", "whitening/": "shinryo/whitening/", "perio/": "shinryo/perio/",
+    "cavity/": "shinryo/caries/", "surgery/": "shinryo/geka/", "wp/pediatric/": "shinryo/kids/",
+    "greeting/": "about/incho/", "about.html": "about/incho/", "staff.html": "about/incho/",
+    "deduction/": "price/", "dental-loan/": "price/", "yoyaku/": "access/", "contact/": "access/", "wp/contact/": "access/",
+    "category/dental-blog/": "blog/", "general/": "#treatment", "general.html": "#treatment",
+    "shishubyo.htm": "shinryo/perio/", "Three_digital_machines/CT.html": "setsubi/ct/",
+}
+
+
 def write():
     # remove previously generated folders
     for d in ["shinryo", "about", "setsubi", "flow", "price", "access", "care", "recruit", "guide", "media", "seminar", "column", "sitemap"]:
@@ -554,6 +566,13 @@ def write():
         out.write_text('<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">'
                        f'<meta http-equiv="refresh" content="0; url={new}"><link rel="canonical" href="{new}">'
                        f'<title>ページが移動しました</title></head><body><p><a href="{new}">新しいページはこちらです</a></p></body></html>\n', encoding="utf-8")
+    # addresses of the former WordPress site that Google still knows
+    for old, new in OLD_PATHS.items():
+        out = ROOT / old / "index.html" if old.endswith("/") else ROOT / old
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text('<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">'
+                       f'<meta http-equiv="refresh" content="0; url={BASE}{new}"><link rel="canonical" href="{BASE}{new}">'
+                       f'<title>ページが移動しました</title></head><body><p><a href="{BASE}{new}">新しいページはこちらです</a></p></body></html>\n', encoding="utf-8")
     print(f"built {len(PAGES)} pages")
 
 

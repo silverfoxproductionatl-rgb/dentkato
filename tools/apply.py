@@ -97,7 +97,7 @@ def build_blog():
         made[url] = P.shell(url, P.esc(p["title"]), P.plain(paras)[:110], body, [("ブログ", "blog/")],
                             **({"og_img": img} if img else {}))
         items.append((url, p["title"], jp_date(p["date"])))
-    made["blog/"] = P.shell("blog/", "ブログ", "かとうかずこデンタルオフィスのブログ", P.article(P.link_list(items) + '<p><a href="https://ameblo.jp/dentkato" target="_blank" rel="noopener">以前のブログ（アメブロ）を見る ›</a></p>'), [])
+    made["blog/"] = P.shell("blog/", "ブログ", "新橋の歯科「かとうかずこデンタルオフィス」のブログ。歯みがき、歯周病、入れ歯など、お口の健康についてお伝えします。", P.article(P.link_list(items) + '<p><a href="https://ameblo.jp/dentkato" target="_blank" rel="noopener">以前のブログ（アメブロ）を見る ›</a></p>'), [])
     for path, htm in made.items():
         out = ROOT / path / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
