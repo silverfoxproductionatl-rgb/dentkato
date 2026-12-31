@@ -170,7 +170,7 @@ def page(C, lang):
 <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="{P}assets/img/hero-waiting-2.jpg">
 <link rel="stylesheet" href="{P}assets/css/style.css?v={css_v}">
-<script>if(location.hash)document.documentElement.classList.add("intro-skip")</script>
+<script>(function(){{var r=document.documentElement;if(location.hash){{r.classList.add("intro-skip");return}}try{{var d=new Date(),t=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();if(localStorage.getItem("introSeen")===t)r.classList.add("intro-skip");else localStorage.setItem("introSeen",t)}}catch(e){{}}}})()</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
