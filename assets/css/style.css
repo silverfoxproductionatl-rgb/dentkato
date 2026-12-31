@@ -4,17 +4,17 @@
 
 :root{
   --bg:#ffffff;
-  --bg-2:#fcecef;
+  --bg-2:#fffbfb;
   --paper:#ffffff;
-  --washi:#fcecef;
-  --washi-2:#f8dde3;
+  --washi:#fffbfb;
+  --washi-2:#fef8f9;
   --ink:#26221f;
   --ink-2:#5a534d;
   --ink-3:#8f867d;
-  --line:#f0d3da;
-  --accent:#b5526f;
-  --accent-deep:#923a56;
-  --rose-soft:#f9dfe5;
+  --line:#f9f0f2;
+  --accent:#c2718a;
+  --accent-deep:#96405b;
+  --rose-soft:#fef8f9;
   --radius:4px;
   --shadow-lg:0 24px 70px rgba(20,15,12,.28);
   --header-h:64px;
@@ -160,9 +160,9 @@ html[lang=en] .hero h1{letter-spacing:0;line-height:1.2}
 .card-title{font-family:var(--mincho);font-weight:600;font-size:16.5px;line-height:1.5;margin:0 0 6px;letter-spacing:.04em}
 .card-lead{margin:0;color:var(--ink-2);font-size:13px;line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card-detail{display:none}
-.card-media.illust{background:#fbe6eb}
+.card-media.illust{background:#fef9fa}
 .card-media.illust img{object-fit:contain;padding:4% 6%}
-.sheet-hero.contain{background:#fbe6eb}
+.sheet-hero.contain{background:#fef9fa}
 .sheet-hero.contain img{object-fit:contain;padding:10px 0;background:transparent}
 .card.text .card-body{padding:20px 18px}
 .card.text .num{font-family:var(--mincho);color:var(--accent);font-size:13px;letter-spacing:.12em;margin-bottom:8px}
@@ -567,11 +567,11 @@ table.data th small{display:block;color:var(--ink-3);font-size:12px;white-space:
 @media (max-width:560px){.hero-blog{bottom:8px;right:12px;font-size:12px}}
 
 /* ---------- ピンク(2026-12-31) ---------- */
-.site-header{background:rgba(253,241,243,.96)}
-.hero-recruit{background:#fce4e9}
-.card-media{background-color:#fbe6eb}
-.price-cta{background:#fcecef}
-.price-cta-btn{background:#b5526f;border-color:#b5526f;color:#fff}
-.price-cta-btn small{color:#fff}
-.price-cta-btn:hover{background:#923a56;border-color:#923a56}
+.site-header{background:rgba(255,252,252,.96)}
+.hero-recruit{background:#fef9fa}
+.card-media{background-color:#fef9fa}
+.price-cta{background:#fffbfb}
+.price-cta-btn,.price-cta-btn:hover{background:#f9e6eb;border-color:#f9e6eb;color:#5e2437}
+.price-cta-btn small,.price-cta-btn:hover small{color:#5e2437}
+.btn.primary,.btn.primary:hover,.btn-tel,.btn-tel:hover{background:#f9e6eb!important;border-color:#f9e6eb!important;color:#5e2437!important}
 #treatment h2,.card-title{color:#923a56}
