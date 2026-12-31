@@ -587,3 +587,6 @@ table.data th small{display:block;color:var(--ink-3);font-size:12px;white-space:
 @media (min-width:1000px){#treatment .grid{gap:14px}#treatment .grid>.card{flex-basis:calc(20% - 12px);min-height:136px}}
 
 .intro-bottom{justify-content:center;text-align:center}
+
+/* 大見出しの上の地域名 */
+.hero h1 .h1-area{display:block;font-size:clamp(14px,1.3vw,18px);line-height:1.6;letter-spacing:.14em;margin-bottom:6px}

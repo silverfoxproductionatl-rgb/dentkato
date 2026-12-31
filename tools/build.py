@@ -197,7 +197,7 @@ def page(C, lang):
   <a class="hero-recruit" href="#recruit"><img src="{P}assets/img/staff.jpg" alt="" width="56" height="56"><span><b>{"Now hiring" if en else "スタッフ募集中"}</b><small>{"Dental hygienists and assistants" if en else "歯科衛生士・歯科助手"} ›</small></span></a>
   <a class="hero-blog" {blog_link}>{"Staff blog" if en else "スタッフブログ"} ›</a>
   <div class="hero-text"><div class="wrap">
-    <h1>{C.HERO["h1"]}</h1>
+    <h1>{"" if en else '<span class="h1-area">新橋・内幸町の歯科</span>'}{C.HERO["h1"]}</h1>
     <p class="hero-sub">{C.HERO["sub"]}</p>
     <div class="hero-cta">
       <a class="btn primary tel-cta" href="{tel_href}">{TEL_SVG}<span>{C.HERO["cta1"]} <small>{C.HERO["cta1s"]}</small></span></a>
