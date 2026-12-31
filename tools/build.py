@@ -162,6 +162,7 @@ def page(C, lang):
 <meta property="og:image" content="{BASE_URL}assets/img/hero-waiting-2.jpg">
 <meta property="og:locale" content="{"en_US" if en else "ja_JP"}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="R61NDnBKEYx0NgujSeSRzZBPvyh5T5_0dx4EK5IFROA">
 <meta name="theme-color" content="#fdf1f3">
 <link rel="icon" href="{P}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
