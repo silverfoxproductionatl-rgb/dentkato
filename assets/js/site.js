@@ -83,7 +83,7 @@
     var d = card.querySelector('.card-detail');
     var img = card.dataset.img, fit = card.dataset.fit === 'contain' ? ' contain' : '';
     var hero;
-    if (img) {
+    if (img && !(card.closest('#treatment') && fit)) {
       hero = '<div class="sheet-hero' + fit + '"><img src="' + img + '" alt="' + (card.dataset.alt || '') + '" draggable="false"' + (card.dataset.pos ? ' style="object-position:' + card.dataset.pos + '"' : '') + '>' +
         '<button class="close-x" type="button" aria-label="' + L.close + '">' + ICON_X + '</button></div>';
     } else {

@@ -576,3 +576,15 @@ table.data th small{display:block;color:var(--ink-3);font-size:12px;white-space:
 .btn.primary,.btn.primary:hover,.btn-tel,.btn-tel:hover{background:#eeb2c3!important;border-color:#eeb2c3!important;color:#4d1b2b!important}
 #treatment h2,.card-title{color:#923a56}
 @media (max-width:1024px){.grid-5,.grid-3:not(.small){grid-auto-rows:auto}}
+/* ---------- 診療内容は絵なしの一覧(2026-12-31) ---------- */
+#treatment .card-media,#treatment .card-lead{display:none}
+#treatment .grid{grid-template-columns:1fr;grid-auto-rows:auto;gap:0;background:#fff;border-radius:12px;padding:4px 18px}
+#treatment .grid>.card{grid-column:auto!important;width:auto!important;justify-self:stretch!important;border:0;border-bottom:1px solid #f0d9df;border-radius:0;box-shadow:none;background:transparent;transform:none;position:relative;justify-content:center;min-height:56px}
+#treatment .grid>.card.reveal.in{animation:none!important}
+#treatment .grid>.card:hover{background:#fef6f7}
+#treatment .grid>.card:last-child{border-bottom:0}
+#treatment .card-body{padding:15px 30px 15px 2px}
+#treatment .card-title{margin:0;font-size:17px}
+#treatment .card:has(.badge-video) .card-title:after{content:"動画あり";font-size:11px;color:#923a56;border:1px solid #eeb2c3;border-radius:999px;padding:1px 8px;margin-left:10px;vertical-align:2px;white-space:nowrap}
+#treatment .card:after{content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:22px;color:#c2718a}
+@media (min-width:900px){#treatment .grid{grid-template-columns:1fr 1fr;column-gap:40px;padding:8px 28px}#treatment .grid>.card:last-child:nth-child(odd){border-bottom:0}}
