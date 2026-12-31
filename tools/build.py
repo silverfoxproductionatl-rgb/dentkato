@@ -178,7 +178,7 @@ def page(C, lang):
   <div class="intro-bg" style="background-image:url('{P}assets/img/hero-waiting-2.jpg')"></div>
   <div class="intro-top"><span class="intro-mark">Kato Kazuko Dental Office</span><span>SHIMBASHI, TOKYO</span></div>
   <div class="intro-center"><div class="intro-rule"></div><p class="intro-name">かとうかずこ<br>デンタルオフィス</p><p class="intro-en">Kato Kazuko Dental Office</p></div>
-  <div class="intro-bottom"><span>{"2F Otsuka Bldg., 1-18-19 Shimbashi, Minato City, Tokyo" if en else "新橋の歯科医院　港区新橋1-18-19 大塚ビル2F"}</span><span>Website designed by <b>Silver Fox Production ATL, Inc.</b></span></div>
+  <div class="intro-bottom"><span>{"2F Otsuka Bldg., 1-18-19 Shimbashi, Minato City, Tokyo" if en else "新橋の歯科医院　港区新橋1-18-19 大塚ビル2F"}</span></div>
 </div>
 <a class="skip" href="#main">{M["skip"]}</a>
 <header class="site-header">

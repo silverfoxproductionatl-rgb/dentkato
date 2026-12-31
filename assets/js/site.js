@@ -258,3 +258,11 @@
   var first = document.querySelector('.news li');
   if (first) first.style.display = '';
 })();
+
+/* footer year follows Japan time */
+(function () {
+  var el = document.querySelector('.foot-bottom span');
+  if (!el) return;
+  var y = new Date(Date.now() + 9 * 3600000).getUTCFullYear();
+  el.textContent = el.textContent.replace(/© \d{4}/, '© ' + y);
+})();

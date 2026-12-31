@@ -2,6 +2,8 @@
 # English content. No English pages exist on dentkato.com; the clinic's own
 # English name comes from its logo ("Kato Kazuko Dental Office").
 # House rule: no hyphenated compounds or dashes in new English prose.
+from datetime import datetime, timedelta, timezone
+YEAR = datetime.now(timezone(timedelta(hours=9))).year
 I = "../assets/img/"
 
 META = dict(
@@ -275,4 +277,4 @@ LINKS = [("https://dentkato.com/blog/", "Director's blog", "Japanese"), ("https:
          ("https://g.page/r/CZQ3UXGKC4PWEAE/review", "Write a review", "Share your experience on Google")]
 
 FOOT = dict(about="Drill as little as possible, keep your own teeth, and build health for your whole body starting with your mouth.", menu_t="Site menu", contact_t="Book and contact",
-            copy="Copyright © 2012 KatoKazuko Dental Office All Rights Reserved.")
+            copy=f"Copyright © {YEAR} KatoKazuko Dental Office All Rights Reserved.")

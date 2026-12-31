@@ -588,3 +588,5 @@ table.data th small{display:block;color:var(--ink-3);font-size:12px;white-space:
 #treatment .card:has(.badge-video) .card-title:after{content:"動画あり";font-size:11px;color:#923a56;border:1px solid #eeb2c3;border-radius:999px;padding:1px 8px;margin-left:10px;vertical-align:2px;white-space:nowrap}
 #treatment .card:after{content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:22px;color:#c2718a}
 @media (min-width:900px){#treatment .grid{grid-template-columns:1fr 1fr;column-gap:40px;padding:8px 28px}#treatment .grid>.card:last-child:nth-child(odd){border-bottom:0}}
+
+.intro-bottom{justify-content:center;text-align:center}

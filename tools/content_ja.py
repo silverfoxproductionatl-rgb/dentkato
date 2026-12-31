@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 # 日本語コンテンツ（既存サイト dentkato.com の掲載内容を、意味を変えずに整理）
+from datetime import datetime, timedelta, timezone
+YEAR = datetime.now(timezone(timedelta(hours=9))).year
 I = "assets/img/"
 
 META = dict(
@@ -285,7 +287,7 @@ LINKS = [("https://ameblo.jp/dentkato", "スタッフブログ", "歯科に関�
          ("https://g.page/r/CZQ3UXGKC4PWEAE/review", "口コミを書く", "Googleで当院のレビューをどうぞ")]
 
 FOOT = dict(about="自分の歯をできるだけ削らない、抜かない。お口の中から体全体の健康を目指します。", menu_t="サイトメニュー", contact_t="ご予約・お問い合わせ",
-            copy="Copyright © 2012 KatoKazuko Dental Office All Rights Reserved.")
+            copy=f"Copyright © {YEAR} KatoKazuko Dental Office All Rights Reserved.")
 
 
 # ======================================================================
