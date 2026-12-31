@@ -4,31 +4,31 @@
 
 :root{
   --bg:#ffffff;
-  --bg-2:#f7f4ef;
+  --bg-2:#fcecef;
   --paper:#ffffff;
-  --washi:#f7f4ef;
-  --washi-2:#efe9e1;
+  --washi:#fcecef;
+  --washi-2:#f8dde3;
   --ink:#26221f;
   --ink-2:#5a534d;
   --ink-3:#8f867d;
-  --line:#e6e0d8;
-  --accent:#8c5446;
-  --accent-deep:#6e3d32;
-  --rose-soft:#f3ebe7;
+  --line:#f0d3da;
+  --accent:#b5526f;
+  --accent-deep:#923a56;
+  --rose-soft:#f9dfe5;
   --radius:4px;
   --shadow-lg:0 24px 70px rgba(20,15,12,.28);
   --header-h:64px;
   --gap:clamp(14px,2vw,22px);
   --pad-x:clamp(18px,5vw,56px);
   --maxw:1120px;
-  --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
-  --gothic:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --mincho:"Klee One","Hiragino Mincho ProN","Yu Mincho",serif;
+  --gothic:"Klee One","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
   --ease:cubic-bezier(.22,.7,.2,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--gothic);font-size:16px;line-height:1.85;letter-spacing:.02em;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--gothic);font-size:17px;font-weight:600;line-height:1.85;letter-spacing:.02em;overflow-x:hidden}
 html[lang=en] body{letter-spacing:0;line-height:1.7}
 img{max-width:100%;display:block}
 a{color:var(--accent-deep)}
@@ -91,7 +91,7 @@ html[lang=en] h2{letter-spacing:.01em}
 .hero-text{position:relative;width:100%;padding:clamp(40px,8vh,96px) 0 clamp(36px,7vh,72px);color:#fff}
 .hero h1{font-family:var(--mincho);font-weight:600;font-size:clamp(30px,4.4vw,58px);line-height:1.5;letter-spacing:.08em;margin:0 0 18px;text-shadow:0 2px 24px rgba(0,0,0,.25)}
 html[lang=en] .hero h1{letter-spacing:0;line-height:1.2}
-.hero h1 em{font-style:normal;color:#f3cdbf}
+.hero h1 em{font-style:normal;color:#ffbfcd}
 .hero h1 .nw{white-space:nowrap;display:inline-block}
 .hero-sub{color:rgba(255,255,255,.9);font-size:15.5px;margin:0 0 24px;max-width:520px}
 .hero-cta{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:460px;margin-bottom:8px}
@@ -143,7 +143,7 @@ html[lang=en] .hero h1{letter-spacing:0;line-height:1.2}
 }
 
 .card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:6px;cursor:pointer;overflow:hidden;color:inherit;box-shadow:0 1px 2px rgba(38,34,31,.06),0 8px 22px rgba(38,34,31,.10);transition:border-color .25s,transform .35s var(--ease),box-shadow .35s var(--ease);-webkit-tap-highlight-color:transparent;min-width:0}
-.card:hover{border-color:#d8cabb;transform:translateY(-5px);box-shadow:0 4px 8px rgba(38,34,31,.07),0 22px 44px rgba(38,34,31,.16)}
+.card:hover{border-color:#e8b9c5;transform:translateY(-5px);box-shadow:0 4px 8px rgba(38,34,31,.07),0 22px 44px rgba(38,34,31,.16)}
 .card:active{transform:translateY(-2px) scale(.99)}
 /* treatment cards spin once, one after another, when the section scrolls into view */
 @keyframes card-spin{0%{transform:perspective(900px) rotateY(0)}100%{transform:perspective(900px) rotateY(360deg)}}
@@ -160,9 +160,9 @@ html[lang=en] .hero h1{letter-spacing:0;line-height:1.2}
 .card-title{font-family:var(--mincho);font-weight:600;font-size:16.5px;line-height:1.5;margin:0 0 6px;letter-spacing:.04em}
 .card-lead{margin:0;color:var(--ink-2);font-size:13px;line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card-detail{display:none}
-.card-media.illust{background:#f6efea}
+.card-media.illust{background:#fbe6eb}
 .card-media.illust img{object-fit:contain;padding:4% 6%}
-.sheet-hero.contain{background:#f6efea}
+.sheet-hero.contain{background:#fbe6eb}
 .sheet-hero.contain img{object-fit:contain;padding:10px 0;background:transparent}
 .card.text .card-body{padding:20px 18px}
 .card.text .num{font-family:var(--mincho);color:var(--accent);font-size:13px;letter-spacing:.12em;margin-bottom:8px}
@@ -191,7 +191,7 @@ html[lang=en] .hero h1{letter-spacing:0;line-height:1.2}
 .sheet-hero img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
 .sheet-hero.contain img{object-fit:contain;background:transparent}
 .sheet-hero.band{display:flex;align-items:flex-end;padding:22px 28px;background:var(--rose-soft)}
-.sheet-hero.band .glyph{position:absolute;right:20px;top:4px;font-family:var(--mincho);font-weight:700;font-size:120px;line-height:1;color:rgba(110,61,50,.14)}
+.sheet-hero.band .glyph{position:absolute;right:20px;top:4px;font-family:var(--mincho);font-weight:700;font-size:120px;line-height:1;color:rgba(146,58,86,.14)}
 .sheet-hero.band .num{font-family:var(--mincho);color:var(--ink-3);letter-spacing:.14em;font-size:14px}
 .close-x{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(30,24,20,.55);color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .2s}
 .close-x:hover{background:rgba(30,24,20,.8)}
@@ -565,3 +565,13 @@ table.data th small{display:block;color:var(--ink-3);font-size:12px;white-space:
 .hero-blog{position:absolute;z-index:2;bottom:16px;right:max(var(--pad-x),calc((100% - var(--maxw)) / 2));padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12.5px;line-height:1.6;text-decoration:none;box-shadow:0 4px 14px rgba(20,14,10,.22)}
 .hero-blog:hover{background:#fff}
 @media (max-width:560px){.hero-blog{bottom:8px;right:12px;font-size:12px}}
+
+/* ---------- ピンク(2026-12-31) ---------- */
+.site-header{background:rgba(253,241,243,.96)}
+.hero-recruit{background:#fce4e9}
+.card-media{background-color:#fbe6eb}
+.price-cta{background:#fcecef}
+.price-cta-btn{background:#b5526f;border-color:#b5526f;color:#fff}
+.price-cta-btn small{color:#fff}
+.price-cta-btn:hover{background:#923a56;border-color:#923a56}
+#treatment h2,.card-title{color:#923a56}

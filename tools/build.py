@@ -162,11 +162,11 @@ def page(C, lang):
 <meta property="og:image" content="{BASE_URL}assets/img/hero-waiting-2.jpg">
 <meta property="og:locale" content="{"en_US" if en else "ja_JP"}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f5f0e8">
+<meta name="theme-color" content="#fdf1f3">
 <link rel="icon" href="{P}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="{P}assets/img/hero-waiting-2.jpg">
 <link rel="stylesheet" href="{P}assets/css/style.css?v={css_v}">
 <script>if(location.hash)document.documentElement.classList.add("intro-skip")</script>
