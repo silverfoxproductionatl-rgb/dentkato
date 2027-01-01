@@ -77,6 +77,23 @@ def jp_date(d):
     return f"{int(y)}年{int(m)}月{int(day)}日"
 
 
+# 記事の題名の言葉 → 合う診療ページ（上から順に調べます）
+RELATED = [
+    ("噛み合わせ|咬み合わせ|顎|肩こり", "occlusion", "咬み合わせ（BBO咬合治療）"),
+    ("入れ歯|義歯|お餅", "denture", "義歯（入れ歯）"),
+    ("歯周病|歯ぐき|歯ブラシ|歯みがき|磨", "perio", "歯周病治療"),
+    ("詰め物|虫歯|削", "caries", "虫歯治療・歯の痛み"),
+    ("治療が終|予防|メインテナンス", "prevent", "未病歯科とメインテナンス"),
+]
+
+
+def related(title):
+    for words, slug, name in RELATED:
+        if re.search(words, title) and (ROOT / "shinryo" / slug / "index.html").exists():
+            return f'<p>関連する診療：<a href="@@ROOT@@shinryo/{slug}/">{name} ›</a></p>'
+    return ""
+
+
 def build_blog():
     shutil.rmtree(ROOT / "blog", ignore_errors=True)
     posts = P.C.published_posts()
@@ -93,9 +110,15 @@ def build_blog():
         fig = f'<figure class="sub-hero full"><img src="@@ROOT@@{img}" alt=""></figure>' if img else ""
         paras = "".join("<p>" + "<br>".join(P.esc(x) for x in para.split("\n")) + "</p>"
                         for para in re.split(r"\n\s*\n", p["body"].replace("\r", "").strip()))
-        body = P.article(f'<p class="note">{jp_date(p["date"])}</p>{fig}{paras}<p><a href="@@ROOT@@blog/">ブログの一覧へ ›</a></p>')
+        body = P.article(f'<p class="note">{jp_date(p["date"])}</p>{fig}{paras}{related(p["title"])}<p><a href="@@ROOT@@blog/">ブログの一覧へ ›</a></p>')
         made[url] = P.shell(url, P.esc(p["title"]), P.plain(paras)[:110], body, [("ブログ", "blog/")],
                             **({"og_img": img} if img else {}))
+        clinic = {"@type": "Dentist", "name": "かとうかずこデンタルオフィス", "url": P.BASE}
+        ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],
+              "datePublished": p["date"], "mainEntityOfPage": P.BASE + url, "image": P.BASE + (img or "assets/img/hero-waiting-2.jpg"),
+              "author": clinic, "publisher": clinic}
+        ld = json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c")
+        made[url] = made[url].replace("</head>", f'<script type="application/ld+json">{ld}</script>\n</head>', 1)
         items.append((url, p["title"], jp_date(p["date"])))
     made["blog/"] = P.shell("blog/", "ブログ", "新橋の歯科「かとうかずこデンタルオフィス」のブログ。歯みがき、歯周病、入れ歯など、お口の健康についてお伝えします。", P.article(P.link_list(items) + '<p><a href="https://ameblo.jp/dentkato" target="_blank" rel="noopener">以前のブログ（アメブロ）を見る ›</a></p>'), [])
     for path, htm in made.items():

@@ -458,7 +458,7 @@ def build_all():
     slots = "".join(f'<tr><th scope="row">{s}</th>' + "".join(f'<td class="{x}">{"●" if x == "on" else "／"}</td>' for x in v) + "</tr>" for s, v in A["slots"])
     info = "".join(f"<tr><th scope=\"row\">{a}</th><td>{b}</td></tr>" for a, b in A["rows"])
     photos = "".join(f'<li><figure><img src="@@ROOT@@assets/img/{f}" alt="{esc(c)}" loading="lazy"><figcaption><span>{n + 1}</span>{c}</figcaption></figure></li>' for n, (f, c) in enumerate(A["photos"]))
-    access = (f'<table class="data">{info}</table><h2>診療時間</h2><table class="hours"><thead><tr><th scope="col"><span class="sr-only">時間</span></th>{days_h}</tr></thead><tbody>{slots}</tbody></table>'
+    access = (f'<table class="data">{info}</table><p>内幸町・新橋はもちろん、虎ノ門・汐留・日比谷の方面からもお越しいただけます。</p><h2>診療時間</h2><table class="hours"><thead><tr><th scope="col"><span class="sr-only">時間</span></th>{days_h}</tr></thead><tbody>{slots}</tbody></table>'
               f'<p class="small-note">{A["hours_note"]}</p><h2>道順</h2><ol class="access-photos">{photos}</ol>'
               f'<iframe class="map" title="地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1620.6761710564886!2d139.75630492190405!3d35.668325363802644!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bec64680247%3A0xd6830b8a71513794!2z44GL44Go44GG44GL44Ga44GT44OH44Oz44K_44Or44Kq44OV44Kj44K5!5e0!3m2!1sja!2sjp!4v1747362956776!5m2!1sja!2sjp"></iframe>'
               f'<p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=35.668325%2C139.756305" target="_blank" rel="noopener">{A["gmap"]}</a></p>')
